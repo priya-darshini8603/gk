@@ -401,6 +401,34 @@ var Sparkles = createLucideIcon("sparkles", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Trash2 = createLucideIcon("trash-2", [
+	["path", {
+		d: "M10 11v6",
+		key: "nco0om"
+	}],
+	["path", {
+		d: "M14 11v6",
+		key: "outv1u"
+	}],
+	["path", {
+		d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6",
+		key: "miytrc"
+	}],
+	["path", {
+		d: "M3 6h18",
+		key: "d0wm0j"
+	}],
+	["path", {
+		d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
+		key: "e791ji"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var TriangleAlert = createLucideIcon("triangle-alert", [
 	["path", {
 		d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
@@ -535,4 +563,4 @@ var X = createLucideIcon("x", [["path", {
 	key: "d8bk6v"
 }]]);
 //#endregion
-export { Download as _, Upload as a, ChevronDown as b, RotateCcw as c, Pause as d, Music4 as f, FileSpreadsheet as g, Images as h, Volume2 as i, Play as l, LoaderCircle as m, WandSparkles as n, TriangleAlert as o, Maximize2 as p, VolumeX as r, Sparkles as s, X as t, Pencil as u, CircleAlert as v, Check as x, ChevronUp as y };
+export { Check as S, FileSpreadsheet as _, Upload as a, ChevronUp as b, Sparkles as c, Pencil as d, Pause as f, Images as g, LoaderCircle as h, Volume2 as i, RotateCcw as l, Maximize2 as m, WandSparkles as n, TriangleAlert as o, Music4 as p, VolumeX as r, Trash2 as s, X as t, Play as u, Download as v, ChevronDown as x, CircleAlert as y };

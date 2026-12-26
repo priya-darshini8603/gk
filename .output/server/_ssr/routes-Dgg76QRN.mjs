@@ -1,12 +1,9 @@
 import { n as __toESM } from "../_runtime.mjs";
 import { i as performance_default } from "../_libs/h3-v2+rou3+srvx+unenv.mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
-import { c as HeadContent, d as Outlet, f as createFileRoute, h as useRouter, m as Link, p as createRootRouteWithContext, s as Scripts, u as createRouter } from "../_libs/@tanstack/react-router+[...].mjs";
 import { o as require_jsx_runtime, r as Slot } from "../_libs/@radix-ui/react-collection+[...].mjs";
-import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
-import { t as QueryClientProvider } from "../_libs/tanstack__react-query.mjs";
 import { n as toast, t as Toaster } from "../_libs/sonner.mjs";
-import { _ as Download, a as Upload, b as ChevronDown, c as RotateCcw, d as Pause, f as Music4, g as FileSpreadsheet, h as Images, i as Volume2, l as Play, m as LoaderCircle, n as WandSparkles, o as TriangleAlert, p as Maximize2, r as VolumeX, s as Sparkles, t as X, u as Pencil, v as CircleAlert, x as Check, y as ChevronUp } from "../_libs/lucide-react.mjs";
+import { S as Check, _ as FileSpreadsheet, a as Upload, b as ChevronUp, c as Sparkles, d as Pencil, f as Pause, g as Images, h as LoaderCircle, i as Volume2, l as RotateCcw, m as Maximize2, n as WandSparkles, o as TriangleAlert, p as Music4, r as VolumeX, s as Trash2, t as X, u as Play, v as Download, x as ChevronDown, y as CircleAlert } from "../_libs/lucide-react.mjs";
 import { n as clsx, t as cva } from "../_libs/class-variance-authority+clsx.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
 import { a as SelectItemIndicator, c as SelectPortal, d as SelectSeparator$1, f as SelectTrigger$1, i as SelectItem$1, l as SelectScrollDownButton$1, m as SelectViewport, n as SelectContent$1, o as SelectItemText, p as SelectValue$1, r as SelectIcon, s as SelectLabel$1, t as Select$1, u as SelectScrollUpButton$1 } from "../_libs/@radix-ui/react-select+[...].mjs";
@@ -15,178 +12,9 @@ import { n as Root, t as Indicator } from "../_libs/radix-ui__react-progress.mjs
 import { t as Root$1 } from "../_libs/radix-ui__react-label.mjs";
 import { n as SwitchThumb, t as Switch$1 } from "../_libs/radix-ui__react-switch.mjs";
 import { a as MediaStreamAudioTrackSource, c as getFirstEncodableVideoCodec, i as CanvasSource, n as Mp4OutputFormat, o as BufferTarget, r as WebMOutputFormat, s as getFirstEncodableAudioCodec, t as Output } from "../_libs/mediabunny.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-DyZtDOeJ.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-Dgg76QRN.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-var styles_default = "/assets/styles-CY6Hesvc.css";
-function reportLovableError(error, context = {}) {
-	if (typeof window === "undefined") return;
-	window.__lovableEvents?.captureException?.(error, {
-		source: "react_error_boundary",
-		route: window.location.pathname,
-		...context
-	}, {
-		mechanism: "react_error_boundary",
-		handled: false,
-		severity: "error"
-	});
-	const message = error instanceof Response ? `Response ${error.status}${error.url ? ` at ${error.url}` : ""}` : error instanceof Error ? error.message : String(error);
-	const stack = error instanceof Error ? error.stack : void 0;
-	window.__lovableReportRuntimeError?.({
-		message,
-		...stack !== void 0 && { stack },
-		filename: window.location.pathname
-	});
-}
-function NotFoundComponent() {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "flex min-h-screen items-center justify-center bg-background px-4",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "max-w-md text-center",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-					className: "text-7xl font-bold text-foreground",
-					children: "404"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-					className: "mt-4 text-xl font-semibold text-foreground",
-					children: "Page not found"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "mt-2 text-sm text-muted-foreground",
-					children: "The page you're looking for doesn't exist or has been moved."
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "mt-6",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-						to: "/",
-						className: "inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90",
-						children: "Go home"
-					})
-				})
-			]
-		})
-	});
-}
-function ErrorComponent({ error, reset }) {
-	console.error(error);
-	const router = useRouter();
-	(0, import_react.useEffect)(() => {
-		reportLovableError(error, { boundary: "tanstack_root_error_component" });
-	}, [error]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "flex min-h-screen items-center justify-center bg-background px-4",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "max-w-md text-center",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-					className: "text-xl font-semibold tracking-tight text-foreground",
-					children: "This page didn't load"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "mt-2 text-sm text-muted-foreground",
-					children: "Something went wrong on our end. You can try refreshing or head back home."
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mt-6 flex flex-wrap justify-center gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						onClick: () => {
-							router.invalidate();
-							reset();
-						},
-						className: "inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90",
-						children: "Try again"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-						href: "/",
-						className: "inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent",
-						children: "Go home"
-					})]
-				})
-			]
-		})
-	});
-}
-var Route$1 = createRootRouteWithContext()({
-	head: () => ({
-		meta: [
-			{ charSet: "utf-8" },
-			{
-				name: "viewport",
-				content: "width=device-width, initial-scale=1"
-			},
-			{ title: "Lovable App" },
-			{
-				name: "description",
-				content: "Lovable Generated Project"
-			},
-			{
-				name: "author",
-				content: "Lovable"
-			},
-			{
-				property: "og:title",
-				content: "Lovable App"
-			},
-			{
-				property: "og:description",
-				content: "Lovable Generated Project"
-			},
-			{
-				property: "og:type",
-				content: "website"
-			},
-			{
-				name: "twitter:card",
-				content: "summary_large_image"
-			},
-			{
-				name: "twitter:site",
-				content: "@Lovable"
-			}
-		],
-		links: [
-			{
-				rel: "stylesheet",
-				href: styles_default
-			},
-			{
-				rel: "preconnect",
-				href: "https://fonts.googleapis.com"
-			},
-			{
-				rel: "preconnect",
-				href: "https://fonts.gstatic.com",
-				crossOrigin: "anonymous"
-			},
-			{
-				rel: "stylesheet",
-				href: "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
-			},
-			{
-				rel: "icon",
-				href: "/favicon.ico",
-				type: "image/x-icon"
-			}
-		]
-	}),
-	shellComponent: RootShell,
-	component: RootComponent,
-	notFoundComponent: NotFoundComponent,
-	errorComponent: ErrorComponent
-});
-function RootShell({ children }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("html", {
-		lang: "en",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("head", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadContent, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("body", { children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Scripts, {})] })]
-	});
-}
-function RootComponent() {
-	const { queryClient } = Route$1.useRouteContext();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(QueryClientProvider, {
-		client: queryClient,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})
-	});
-}
 function cn(...inputs) {
 	return twMerge(clsx(inputs));
 }
@@ -358,7 +186,7 @@ SelectSeparator.displayName = SelectSeparator$1.displayName;
 * Every scene is procedurally painted on canvas so it works identically in the
 * live preview and in the 1080p video export.
 */
-var TAU$3 = Math.PI * 2;
+var TAU$4 = Math.PI * 2;
 function sky(ctx, w, h, stops) {
 	const g = ctx.createLinearGradient(0, 0, 0, h);
 	stops.forEach(([p, c]) => g.addColorStop(p, c));
@@ -371,7 +199,7 @@ function glow(ctx, x, y, r, color) {
 	g.addColorStop(1, "rgba(255,255,255,0)");
 	ctx.fillStyle = g;
 	ctx.beginPath();
-	ctx.arc(x, y, r, 0, TAU$3);
+	ctx.arc(x, y, r, 0, TAU$4);
 	ctx.fill();
 }
 function ground(ctx, w, h, top, bottom, y = .78) {
@@ -390,7 +218,7 @@ function ground(ctx, w, h, top, bottom, y = .78) {
 	ctx.fillStyle = "rgba(255,255,255,0.12)";
 	for (let i = 0; i < 8; i++) {
 		ctx.beginPath();
-		ctx.ellipse(w * (.06 + i * .13), h * (y + .08 + i % 2 * .06), w * .05, h * .012, 0, 0, TAU$3);
+		ctx.ellipse(w * (.06 + i * .13), h * (y + .08 + i % 2 * .06), w * .05, h * .012, 0, 0, TAU$4);
 		ctx.fill();
 	}
 }
@@ -399,7 +227,7 @@ function star(ctx, x, y, r, color) {
 	ctx.beginPath();
 	for (let i = 0; i < 10; i++) {
 		const rad = i % 2 === 0 ? r : r * .45;
-		const a = i / 10 * TAU$3 - Math.PI / 2;
+		const a = i / 10 * TAU$4 - Math.PI / 2;
 		ctx.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad);
 	}
 	ctx.closePath();
@@ -443,7 +271,7 @@ function puff(ctx, cx, cy, s, fill) {
 		]
 	].forEach(([dx, dy, r]) => {
 		ctx.beginPath();
-		ctx.arc(cx + dx * s, cy + dy * s, r * s, 0, TAU$3);
+		ctx.arc(cx + dx * s, cy + dy * s, r * s, 0, TAU$4);
 		ctx.fill();
 	});
 }
@@ -462,7 +290,7 @@ function tree(ctx, x, baseY, s, leaf, dark, sway) {
 	const blob = (dx, dy, r, c) => {
 		ctx.fillStyle = c;
 		ctx.beginPath();
-		ctx.arc(dx * s, -s * .55 + dy * s, r * s, 0, TAU$3);
+		ctx.arc(dx * s, -s * .55 + dy * s, r * s, 0, TAU$4);
 		ctx.fill();
 	};
 	blob(0, -.18, .34, dark);
@@ -484,14 +312,14 @@ function flower(ctx, x, y, s, color, sway) {
 	ctx.stroke();
 	ctx.fillStyle = color;
 	for (let i = 0; i < 5; i++) {
-		const a = i / 5 * TAU$3;
+		const a = i / 5 * TAU$4;
 		ctx.beginPath();
-		ctx.arc(Math.cos(a) * s * .38, -s * 1.1 + Math.sin(a) * s * .38, s * .3, 0, TAU$3);
+		ctx.arc(Math.cos(a) * s * .38, -s * 1.1 + Math.sin(a) * s * .38, s * .3, 0, TAU$4);
 		ctx.fill();
 	}
 	ctx.fillStyle = "#ffd166";
 	ctx.beginPath();
-	ctx.arc(0, -s * 1.1, s * .24, 0, TAU$3);
+	ctx.arc(0, -s * 1.1, s * .24, 0, TAU$4);
 	ctx.fill();
 	ctx.restore();
 }
@@ -510,10 +338,10 @@ function butterflies(ctx, w, h, t, n = 4) {
 		ctx.save();
 		ctx.translate(x, y);
 		ctx.beginPath();
-		ctx.ellipse(-h * .012, 0, h * .012 * (.4 + flap), h * .014, -.4, 0, TAU$3);
+		ctx.ellipse(-h * .012, 0, h * .012 * (.4 + flap), h * .014, -.4, 0, TAU$4);
 		ctx.fill();
 		ctx.beginPath();
-		ctx.ellipse(h * .012, 0, h * .012 * (.4 + flap), h * .014, .4, 0, TAU$3);
+		ctx.ellipse(h * .012, 0, h * .012 * (.4 + flap), h * .014, .4, 0, TAU$4);
 		ctx.fill();
 		ctx.restore();
 	}
@@ -528,7 +356,7 @@ function bubbles(ctx, w, h, t, n = 18) {
 		ctx.strokeStyle = "rgba(255,255,255,0.55)";
 		ctx.lineWidth = r * .28;
 		ctx.beginPath();
-		ctx.arc(x, y, r, 0, TAU$3);
+		ctx.arc(x, y, r, 0, TAU$4);
 		ctx.stroke();
 		ctx.fillStyle = "rgba(255,255,255,0.16)";
 		ctx.fill();
@@ -553,7 +381,7 @@ function fish(ctx, w, h, t, n = 5) {
 		ctx.scale(dir, 1);
 		ctx.fillStyle = colors[i % colors.length];
 		ctx.beginPath();
-		ctx.ellipse(0, 0, s, s * .6, 0, 0, TAU$3);
+		ctx.ellipse(0, 0, s, s * .6, 0, 0, TAU$4);
 		ctx.fill();
 		ctx.beginPath();
 		ctx.moveTo(-s, 0);
@@ -563,7 +391,7 @@ function fish(ctx, w, h, t, n = 5) {
 		ctx.fill();
 		ctx.fillStyle = "#2b1f4a";
 		ctx.beginPath();
-		ctx.arc(s * .45, -s * .12, s * .11, 0, TAU$3);
+		ctx.arc(s * .45, -s * .12, s * .11, 0, TAU$4);
 		ctx.fill();
 		ctx.restore();
 	}
@@ -595,7 +423,7 @@ function coral(ctx, w, h) {
 		ctx.fillStyle = colors[i % 3];
 		for (let k = -1; k <= 1; k++) {
 			ctx.beginPath();
-			ctx.ellipse(x + k * w * .018, h * .97, w * .012, h * (.05 + i % 2 * .02), k * .35, 0, TAU$3);
+			ctx.ellipse(x + k * w * .018, h * .97, w * .012, h * (.05 + i % 2 * .02), k * .35, 0, TAU$4);
 			ctx.fill();
 		}
 	}
@@ -618,7 +446,7 @@ function snowfall(ctx, w, h, t, n = 60) {
 		const x = i * 37 % 100 / 100 * w + Math.sin(t * .8 + i) * w * .02;
 		const y = (t * (.04 + i % 5 * .012) + i * .07) % 1.1 * h;
 		ctx.beginPath();
-		ctx.arc(x, y, h * (.003 + i % 3 * .002), 0, TAU$3);
+		ctx.arc(x, y, h * (.003 + i % 3 * .002), 0, TAU$4);
 		ctx.fill();
 	}
 }
@@ -665,7 +493,7 @@ function rainbowArc(ctx, w, h, alpha = .75) {
 	colors.forEach((c, i) => {
 		ctx.strokeStyle = c;
 		ctx.beginPath();
-		ctx.arc(w * .5, h * .92, h * (.52 - i * .03), Math.PI, TAU$3);
+		ctx.arc(w * .5, h * .92, h * (.52 - i * .03), Math.PI, TAU$4);
 		ctx.stroke();
 	});
 	ctx.restore();
@@ -676,7 +504,7 @@ function planet(ctx, x, y, r, c1, c2, ring = false) {
 	g.addColorStop(1, c2);
 	ctx.fillStyle = g;
 	ctx.beginPath();
-	ctx.arc(x, y, r, 0, TAU$3);
+	ctx.arc(x, y, r, 0, TAU$4);
 	ctx.fill();
 	if (ring) {
 		ctx.save();
@@ -685,7 +513,7 @@ function planet(ctx, x, y, r, c1, c2, ring = false) {
 		ctx.strokeStyle = "rgba(255,220,150,0.8)";
 		ctx.lineWidth = r * .14;
 		ctx.beginPath();
-		ctx.ellipse(0, 0, r * 1.7, r * .5, 0, 0, TAU$3);
+		ctx.ellipse(0, 0, r * 1.7, r * .5, 0, 0, TAU$4);
 		ctx.stroke();
 		ctx.restore();
 	}
@@ -694,7 +522,7 @@ function moon(ctx, x, y, r) {
 	glow(ctx, x, y, r * 3, "rgba(255,247,214,0.35)");
 	ctx.fillStyle = "#fff6d6";
 	ctx.beginPath();
-	ctx.arc(x, y, r, 0, TAU$3);
+	ctx.arc(x, y, r, 0, TAU$4);
 	ctx.fill();
 	ctx.fillStyle = "rgba(226,214,178,0.75)";
 	[
@@ -715,7 +543,7 @@ function moon(ctx, x, y, r) {
 		]
 	].forEach(([dx, dy, rr]) => {
 		ctx.beginPath();
-		ctx.arc(x + dx * r, y + dy * r, rr * r, 0, TAU$3);
+		ctx.arc(x + dx * r, y + dy * r, rr * r, 0, TAU$4);
 		ctx.fill();
 	});
 }
@@ -760,7 +588,7 @@ function balloons(ctx, w, h, t, n = 5) {
 		const r = h * .035;
 		ctx.fillStyle = colors[i % colors.length];
 		ctx.beginPath();
-		ctx.ellipse(x, y, r * .82, r, 0, 0, TAU$3);
+		ctx.ellipse(x, y, r * .82, r, 0, 0, TAU$4);
 		ctx.fill();
 		ctx.strokeStyle = "rgba(255,255,255,0.6)";
 		ctx.lineWidth = h * .003;
@@ -773,7 +601,7 @@ function balloons(ctx, w, h, t, n = 5) {
 function floatingIsland(ctx, x, y, s) {
 	ctx.fillStyle = "#8ce99a";
 	ctx.beginPath();
-	ctx.ellipse(x, y, s, s * .34, 0, 0, TAU$3);
+	ctx.ellipse(x, y, s, s * .34, 0, 0, TAU$4);
 	ctx.fill();
 	ctx.fillStyle = "#a07555";
 	ctx.beginPath();
@@ -864,7 +692,7 @@ var SCENES = [
 			ctx.translate(rx, h * .42 + Math.sin(t) * h * .01);
 			ctx.fillStyle = "#f4f6ff";
 			ctx.beginPath();
-			ctx.ellipse(0, 0, h * .035, h * .016, 0, 0, TAU$3);
+			ctx.ellipse(0, 0, h * .035, h * .016, 0, 0, TAU$4);
 			ctx.fill();
 			ctx.fillStyle = "#ff5c7a";
 			ctx.beginPath();
@@ -944,7 +772,7 @@ var SCENES = [
 			ctx.fillStyle = "#8a8177";
 			for (let i = 0; i < 5; i++) {
 				ctx.beginPath();
-				ctx.ellipse(w * (.08 + i * .22), h * (.92 + i % 2 * .04), w * .022, h * .018, 0, 0, TAU$3);
+				ctx.ellipse(w * (.08 + i * .22), h * (.92 + i % 2 * .04), w * .022, h * .018, 0, 0, TAU$4);
 				ctx.fill();
 			}
 		}
@@ -1134,13 +962,13 @@ var SCENES = [
 				ctx.save();
 				ctx.rotate(i / 3 * Math.PI + t * .3);
 				ctx.beginPath();
-				ctx.ellipse(0, 0, h * .09, h * .032, 0, 0, TAU$3);
+				ctx.ellipse(0, 0, h * .09, h * .032, 0, 0, TAU$4);
 				ctx.stroke();
 				ctx.restore();
 			}
 			ctx.fillStyle = "#ff5c7a";
 			ctx.beginPath();
-			ctx.arc(0, 0, h * .018, 0, TAU$3);
+			ctx.arc(0, 0, h * .018, 0, TAU$4);
 			ctx.fill();
 			ctx.restore();
 			const bench = h * .78;
@@ -1152,7 +980,7 @@ var SCENES = [
 				for (let i = 0; i < 3; i++) {
 					ctx.fillStyle = "rgba(255,255,255,0.7)";
 					ctx.beginPath();
-					ctx.arc(x + w * .012 + i * w * .014, bench - h * .075 * sc + (t * .3 + i * .3) % 1 * -h * .05, h * .005, 0, TAU$3);
+					ctx.arc(x + w * .012 + i * w * .014, bench - h * .075 * sc + (t * .3 + i * .3) % 1 * -h * .05, h * .005, 0, TAU$4);
 					ctx.fill();
 				}
 			};
@@ -1195,7 +1023,7 @@ var SCENES = [
 				}
 				ctx.fillStyle = "rgba(255,255,255,0.85)";
 				ctx.beginPath();
-				ctx.ellipse(x, h * .82 - s * .58, s * .09, s * .03, 0, 0, TAU$3);
+				ctx.ellipse(x, h * .82 - s * .58, s * .09, s * .03, 0, 0, TAU$4);
 				ctx.fill();
 			}
 			snowfall(ctx, w, h, t);
@@ -1241,7 +1069,7 @@ var SCENES = [
 				ctx.quadraticCurveTo(s * .1, -s * .5, 0, -s);
 				ctx.stroke();
 				for (let k = 0; k < 6; k++) {
-					const a = k / 6 * TAU$3;
+					const a = k / 6 * TAU$4;
 					ctx.strokeStyle = k % 2 ? "#3aa869" : "#2f8f55";
 					ctx.lineWidth = s * .06;
 					ctx.beginPath();
@@ -1288,7 +1116,7 @@ var SCENES = [
 				const p = (t * .5 + i * .13) % 1;
 				ctx.fillStyle = `rgba(255,${140 + i * 8},80,${.9 - p * .9})`;
 				ctx.beginPath();
-				ctx.arc(w * (.5 + Math.sin(i * 2) * .05 * p * 2), h * (.3 - p * .18), h * .008, 0, TAU$3);
+				ctx.arc(w * (.5 + Math.sin(i * 2) * .05 * p * 2), h * (.3 - p * .18), h * .008, 0, TAU$4);
 				ctx.fill();
 			}
 			for (let i = 0; i < 4; i++) puff(ctx, w * .5 + Math.sin(t * .5 + i) * w * .03, h * (.24 - i * .05), h * .035, "rgba(120,100,110,0.45)");
@@ -1296,7 +1124,7 @@ var SCENES = [
 			ctx.fillStyle = "#453640";
 			for (let i = 0; i < 6; i++) {
 				ctx.beginPath();
-				ctx.ellipse(w * (.06 + i * .18), h * (.9 + i % 2 * .05), w * .025, h * .02, 0, 0, TAU$3);
+				ctx.ellipse(w * (.06 + i * .18), h * (.9 + i % 2 * .05), w * .025, h * .02, 0, 0, TAU$4);
 				ctx.fill();
 			}
 		}
@@ -1353,7 +1181,7 @@ var SCENES = [
 				ctx.restore();
 				ctx.fillStyle = "#ffd166";
 				ctx.beginPath();
-				ctx.arc(x, h * .78 - s * 1.16, s * .08, 0, TAU$3);
+				ctx.arc(x, h * .78 - s * 1.16, s * .08, 0, TAU$4);
 				ctx.fill();
 			};
 			tent(w * .16, h * .13, "#ff5c7a");
@@ -1364,7 +1192,7 @@ var SCENES = [
 			for (let i = 0; i < 12; i++) {
 				ctx.fillStyle = `rgba(255,240,180,${.35 + (.5 + .5 * Math.sin(t * 4 + i)) * .5})`;
 				ctx.beginPath();
-				ctx.arc(w * (.04 + i * .085), h * .8, h * .007, 0, TAU$3);
+				ctx.arc(w * (.04 + i * .085), h * .8, h * .007, 0, TAU$4);
 				ctx.fill();
 			}
 		}
@@ -1402,11 +1230,11 @@ var SCENES = [
 			const tx = t * .02 % 1.2 * w - w * .1;
 			ctx.fillStyle = "#3aa869";
 			ctx.beginPath();
-			ctx.ellipse(tx, h * .5 + Math.sin(t) * h * .01, h * .05, h * .032, 0, 0, TAU$3);
+			ctx.ellipse(tx, h * .5 + Math.sin(t) * h * .01, h * .05, h * .032, 0, 0, TAU$4);
 			ctx.fill();
 			ctx.fillStyle = "#8ce99a";
 			ctx.beginPath();
-			ctx.arc(tx + h * .055, h * .5 + Math.sin(t) * h * .01, h * .018, 0, TAU$3);
+			ctx.arc(tx + h * .055, h * .5 + Math.sin(t) * h * .01, h * .018, 0, TAU$4);
 			ctx.fill();
 			bubbles(ctx, w, h, t, 22);
 		}
@@ -1569,6 +1397,37 @@ var DEFAULT_QUIZ = {
 		C: "Jupiter",
 		D: "Venus"
 	},
+	answerMode: "text",
+	imageOptions: {
+		A: {
+			src: "",
+			label: "",
+			scale: 1,
+			x: 0,
+			y: 0
+		},
+		B: {
+			src: "",
+			label: "",
+			scale: 1,
+			x: 0,
+			y: 0
+		},
+		C: {
+			src: "",
+			label: "",
+			scale: 1,
+			x: 0,
+			y: 0
+		},
+		D: {
+			src: "",
+			label: "",
+			scale: 1,
+			x: 0,
+			y: 0
+		}
+	},
 	correct: "B",
 	character: "owl",
 	quizType: "gk",
@@ -1715,6 +1574,562 @@ var PRESETS = [
 		})
 	}
 ];
+/** Canvas helpers shared by the text-mode and image-mode renderers. */
+var DEFAULT_FAMILY = "'Baloo 2', 'Nunito', system-ui, sans-serif";
+function roundRect(ctx, x, y, w, h, r) {
+	ctx.beginPath();
+	ctx.moveTo(x + r, y);
+	ctx.arcTo(x + w, y, x + w, y + h, r);
+	ctx.arcTo(x + w, y + h, x, y + h, r);
+	ctx.arcTo(x, y + h, x, y, r);
+	ctx.arcTo(x, y, x + w, y, r);
+	ctx.closePath();
+}
+function wrapLines(ctx, text, maxW) {
+	const lines = [];
+	const paragraphs = text.split(/\r?\n/);
+	for (const paragraph of paragraphs) {
+		const words = paragraph.trim().split(/\s+/).filter(Boolean);
+		let line = "";
+		for (const word of words) {
+			const next = line ? `${line} ${word}` : word;
+			if (ctx.measureText(next).width <= maxW) {
+				line = next;
+				continue;
+			}
+			if (line) lines.push(line);
+			line = "";
+			for (const character of word) {
+				const part = line + character;
+				if (line && ctx.measureText(part).width > maxW) {
+					lines.push(line);
+					line = character;
+				} else line = part;
+			}
+		}
+		if (line) lines.push(line);
+		if (!words.length) lines.push("");
+	}
+	return lines.length ? lines : [""];
+}
+function fitText(ctx, text, maxW, maxH, startSize, weight, family) {
+	const minSize = Math.min(12, startSize);
+	let size = startSize;
+	let lines = [];
+	for (; size >= minSize; size -= 1) {
+		ctx.font = `${weight} ${size}px ${family}`;
+		lines = wrapLines(ctx, text, maxW);
+		if (lines.length * size * 1.22 <= maxH) break;
+	}
+	while (size > 4) {
+		ctx.font = `${weight} ${size}px ${family}`;
+		lines = wrapLines(ctx, text, maxW);
+		if (lines.length * size * 1.22 <= maxH) break;
+		size -= .5;
+	}
+	ctx.font = `${weight} ${size}px ${family}`;
+	lines = wrapLines(ctx, text, maxW);
+	return {
+		size,
+		lines
+	};
+}
+var fitTextCache = /* @__PURE__ */ new Map();
+function fitTextCached(ctx, text, maxW, maxH, startSize, weight = "800", family = DEFAULT_FAMILY) {
+	const key = `${text}|${Math.round(maxW)}|${Math.round(maxH)}|${Math.round(startSize)}|${weight}|${family}`;
+	const cached = fitTextCache.get(key);
+	if (cached) {
+		ctx.font = `${weight} ${cached.size}px ${family}`;
+		return cached;
+	}
+	const result = fitText(ctx, text, maxW, maxH, startSize, weight, family);
+	fitTextCache.set(key, result);
+	return result;
+}
+var TAU$3 = Math.PI * 2;
+var FONT = "'Baloo 2', 'Nunito', system-ui, sans-serif";
+var INK = "#1d1147";
+var GOLD = "#ffc93c";
+var GREEN = "#1fd47e";
+var CORAL = "#ff4d74";
+var BADGE_COLORS = [
+	"#f0528a",
+	"#0fb996",
+	"#f59e0b",
+	"#4f7cf7"
+];
+var clamp01$2 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
+/** White frame around each photo, in design pixels. */
+var FRAME = 10;
+var DESIGN = {
+	landscape: {
+		w: 1920,
+		h: 1080,
+		question: {
+			x: 86,
+			y: 86,
+			w: 1748,
+			h: 200
+		},
+		grid: {
+			x: 86,
+			y: 320,
+			w: 1300,
+			h: 706,
+			gap: 26
+		},
+		status: {
+			x: 1624,
+			y: 415,
+			r: 100
+		},
+		character: {
+			x: 1624,
+			y: 1040,
+			size: 420
+		}
+	},
+	portrait: {
+		w: 1080,
+		h: 1920,
+		question: {
+			x: 58,
+			y: 140,
+			w: 964,
+			h: 290
+		},
+		grid: {
+			x: 58,
+			y: 468,
+			w: 964,
+			h: 900,
+			gap: 24
+		},
+		status: {
+			x: 790,
+			y: 1590,
+			r: 135
+		},
+		character: {
+			x: 330,
+			y: 1855,
+			size: 400
+		}
+	}
+};
+function getImageLayout(w, h) {
+	const portrait = h > w;
+	const d = DESIGN[portrait ? "portrait" : "landscape"];
+	const u = Math.min(w / d.w, h / d.h);
+	const s = (v) => v * u;
+	const cardW = (d.grid.w - d.grid.gap) / 2;
+	const cardH = (d.grid.h - d.grid.gap) / 2;
+	return {
+		portrait,
+		u,
+		question: {
+			x: s(d.question.x),
+			y: s(d.question.y),
+			w: s(d.question.w),
+			h: s(d.question.h)
+		},
+		cards: OPTION_KEYS.map((_, i) => ({
+			x: s(d.grid.x + i % 2 * (cardW + d.grid.gap)),
+			y: s(d.grid.y + Math.floor(i / 2) * (cardH + d.grid.gap)),
+			w: s(cardW),
+			h: s(cardH)
+		})),
+		status: {
+			x: s(d.status.x),
+			y: s(d.status.y),
+			r: s(d.status.r)
+		},
+		character: {
+			x: s(d.character.x),
+			y: s(d.character.y),
+			size: s(d.character.size)
+		}
+	};
+}
+/** Width / height of the photo window, so the editor can show the same crop. */
+function getImagePhotoAspect(orientation) {
+	const { grid } = DESIGN[orientation];
+	const cardW = (grid.w - grid.gap) / 2;
+	const cardH = (grid.h - grid.gap) / 2;
+	return (cardW - 20) / (cardH - 20);
+}
+var imageCache = /* @__PURE__ */ new Map();
+function getCachedImage(src) {
+	const cached = imageCache.get(src);
+	if (cached) return cached;
+	const image = new Image();
+	image.src = src;
+	imageCache.set(src, image);
+	return image;
+}
+/** Decode all answer images up front so no frame of an export shows a placeholder. */
+async function preloadQuizImages(quiz) {
+	if (quiz.answerMode !== "image") return;
+	await Promise.all(OPTION_KEYS.map(async (key) => {
+		const src = quiz.imageOptions[key]?.src;
+		if (!src) return;
+		try {
+			await getCachedImage(src).decode();
+		} catch {}
+	}));
+}
+function setShadow(ctx, color, blur, offsetY = 0) {
+	ctx.shadowColor = color;
+	ctx.shadowBlur = blur;
+	ctx.shadowOffsetY = offsetY;
+}
+function clearShadow(ctx) {
+	setShadow(ctx, "transparent", 0, 0);
+}
+function linear(ctx, x0, y0, x1, y1, stops) {
+	const g = ctx.createLinearGradient(x0, y0, x1, y1);
+	stops.forEach((c, i) => g.addColorStop(i / (stops.length - 1), c));
+	return g;
+}
+/** Centred, auto-sized, multi-line text. */
+function centeredText(ctx, text, cx, cy, maxW, maxH, startSize) {
+	const fitted = fitTextCached(ctx, text, maxW, maxH, startSize);
+	const size = fitted.size;
+	let lines = fitted.lines;
+	for (let width = maxW * .95; lines.length > 1 && width > maxW * .5; width -= maxW * .05) {
+		const next = wrapLines(ctx, text, width);
+		if (next.length !== fitted.lines.length) break;
+		lines = next;
+	}
+	ctx.textAlign = "center";
+	ctx.textBaseline = "middle";
+	lines.forEach((line, i) => ctx.fillText(line, cx, cy + (i - (lines.length - 1) / 2) * size * 1.18 + size * .04));
+}
+/** Colour grade over the chosen scene, so photos and type always have contrast. */
+function drawBackdrop(ctx, w, h, u, t) {
+	ctx.save();
+	ctx.fillStyle = linear(ctx, 0, 0, w, h, [
+		"rgba(38,75,220,0.90)",
+		"rgba(55,174,230,0.84)",
+		"rgba(255,105,180,0.82)"
+	]);
+	ctx.fillRect(0, 0, w, h);
+	const cx = w / 2;
+	const cy = h * .42;
+	const reach = Math.hypot(w, h);
+	ctx.fillStyle = "rgba(255,255,255,0.035)";
+	for (let i = 0; i < 16; i++) {
+		const a = i / 16 * TAU$3 + t * .04;
+		ctx.beginPath();
+		ctx.moveTo(cx, cy);
+		ctx.arc(cx, cy, reach, a, a + TAU$3 / 34);
+		ctx.closePath();
+		ctx.fill();
+	}
+	const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * .6);
+	glow.addColorStop(0, "rgba(150,120,255,0.35)");
+	glow.addColorStop(1, "rgba(150,120,255,0)");
+	ctx.fillStyle = glow;
+	ctx.fillRect(0, 0, w, h);
+	for (let i = 0; i < 22; i++) {
+		const x = i * .618034 % 1 * w;
+		const y = h - (i * .381966 % 1 + t * (.008 + i % 5 * .002)) % 1 * h;
+		ctx.globalAlpha = .08 + i % 4 * .035;
+		ctx.fillStyle = i % 3 === 0 ? GOLD : "#ffffff";
+		ctx.beginPath();
+		ctx.arc(x, y, (3 + i % 4 * 2) * u, 0, TAU$3);
+		ctx.fill();
+	}
+	ctx.restore();
+}
+var headingFor = (quiz) => QUIZ_TYPES.find((q) => q.id === quiz.quizType)?.heading ?? "GK QUIZ";
+/** Big title shown while the host walks in and greets, before the question. */
+function drawTitle(ctx, quiz, s, l) {
+	const alpha = clamp01$2(s.boardIn) * (1 - clamp01$2(s.questionIn * 2));
+	if (alpha <= 0) return;
+	const u = l.u;
+	const cx = l.portrait ? 540 * u : 736 * u;
+	const cy = l.portrait ? 760 * u : 540 * u;
+	const maxW = (l.portrait ? 940 : 1200) * u;
+	ctx.save();
+	ctx.globalAlpha = alpha;
+	ctx.translate(cx, cy);
+	const pop = .9 + .1 * clamp01$2(s.boardIn);
+	ctx.scale(pop, pop);
+	const { size, lines } = fitTextCached(ctx, headingFor(quiz), maxW, 420 * u, 190 * u);
+	ctx.textAlign = "center";
+	ctx.textBaseline = "middle";
+	ctx.lineJoin = "round";
+	lines.forEach((line, i) => {
+		const y = (i - (lines.length - 1) / 2) * size * 1.05 - 40 * u;
+		setShadow(ctx, "rgba(5,0,30,0.55)", 30 * u, 16 * u);
+		ctx.strokeStyle = "#170c45";
+		ctx.lineWidth = size * .14;
+		ctx.strokeText(line, 0, y);
+		clearShadow(ctx);
+		ctx.fillStyle = linear(ctx, 0, y - size / 2, 0, y + size / 2, [
+			"#fff3b0",
+			"#ffc93c",
+			"#ff9a1f"
+		]);
+		ctx.fillText(line, 0, y);
+	});
+	ctx.restore();
+}
+function drawPill(ctx, text, x, cy, u, align, fill, color, maxW) {
+	const h = 64 * u;
+	ctx.font = `800 ${36 * u}px ${FONT}`;
+	const textW = Math.min(ctx.measureText(text).width, maxW - 60 * u);
+	const w = textW + 60 * u;
+	const left = align === "center" ? x - w / 2 : x - w;
+	setShadow(ctx, "rgba(10,3,40,0.35)", 16 * u, 6 * u);
+	ctx.fillStyle = linear(ctx, 0, cy - h / 2, 0, cy + h / 2, fill);
+	roundRect(ctx, left, cy - h / 2, w, h, h / 2);
+	ctx.fill();
+	clearShadow(ctx);
+	ctx.strokeStyle = "#ffffff";
+	ctx.lineWidth = 4 * u;
+	ctx.stroke();
+	ctx.fillStyle = color;
+	ctx.textAlign = "center";
+	ctx.textBaseline = "middle";
+	ctx.fillText(text, left + w / 2, cy + 2 * u, textW);
+}
+function drawQuestion(ctx, quiz, s, l) {
+	const p = clamp01$2(s.questionIn);
+	if (p <= 0) return;
+	const u = l.u;
+	const q = l.question;
+	const explaining = s.beat?.kind === "explanation";
+	const swap = explaining && s.beat ? clamp01$2((s.t - s.beat.start) / .35) : 1;
+	ctx.save();
+	ctx.globalAlpha = p;
+	ctx.translate(0, (1 - p) * -70 * u);
+	setShadow(ctx, "rgba(8,2,35,0.5)", 40 * u, 18 * u);
+	ctx.fillStyle = linear(ctx, 0, q.y, 0, q.y + q.h, [
+		"#ffffff",
+		"#ffffff",
+		"#ece6ff"
+	]);
+	roundRect(ctx, q.x, q.y, q.w, q.h, 46 * u);
+	ctx.fill();
+	clearShadow(ctx);
+	ctx.strokeStyle = explaining ? GREEN : GOLD;
+	ctx.lineWidth = 7 * u;
+	ctx.stroke();
+	ctx.save();
+	ctx.globalAlpha *= swap;
+	ctx.fillStyle = INK;
+	centeredText(ctx, explaining ? quiz.explanation : quiz.question, q.x + q.w / 2, q.y + q.h / 2 + 14 * u, q.w - 110 * u, q.h - 70 * u, (explaining ? 58 : l.portrait ? 76 : 80) * u);
+	ctx.restore();
+	const half = q.w / 2 - 60 * u;
+	const headingText = explaining ? "Did you know?" : headingFor(quiz);
+	ctx.font = `800 ${36 * u}px ${FONT}`;
+	const headingW = Math.min(ctx.measureText(headingText).width, half - 60 * u) + 60 * u;
+	drawPill(ctx, headingText, q.x + 44 * u + headingW / 2, q.y, u, "center", explaining ? ["#5cf0ac", "#1fd47e"] : ["#ffe27a", "#ffab1f"], INK, half);
+	ctx.restore();
+}
+function drawPhoto(ctx, quiz, key, box, u) {
+	const option = quiz.imageOptions[key];
+	ctx.fillStyle = linear(ctx, box.x, box.y, box.x, box.y + box.h, ["#f6f3ff", "#d9d0f7"]);
+	ctx.fillRect(box.x, box.y, box.w, box.h);
+	const image = option.src ? getCachedImage(option.src) : null;
+	if (image && image.complete && image.naturalWidth) {
+		const scale = Math.max(box.w / image.naturalWidth, box.h / image.naturalHeight) * Math.max(1, option.scale);
+		const dw = image.naturalWidth * scale;
+		const dh = image.naturalHeight * scale;
+		const panX = Math.max(-40, Math.min(40, option.x)) / 80;
+		const panY = Math.max(-40, Math.min(40, option.y)) / 80;
+		ctx.imageSmoothingEnabled = true;
+		ctx.imageSmoothingQuality = "high";
+		ctx.drawImage(image, box.x + (box.w - dw) * (.5 - panX), box.y + (box.h - dh) * (.5 - panY), dw, dh);
+		return;
+	}
+	ctx.fillStyle = "#8a7fb5";
+	ctx.font = `800 ${46 * u}px ${FONT}`;
+	ctx.textAlign = "center";
+	ctx.textBaseline = "middle";
+	ctx.fillText(`Image ${key}`, box.x + box.w / 2, box.y + box.h / 2);
+}
+function drawCheck(ctx, x, y, r) {
+	setShadow(ctx, "rgba(0,40,20,0.45)", r * .4, r * .12);
+	ctx.fillStyle = linear(ctx, x, y - r, x, y + r, ["#4cf0a3", "#0fae60"]);
+	ctx.beginPath();
+	ctx.arc(x, y, r, 0, TAU$3);
+	ctx.fill();
+	clearShadow(ctx);
+	ctx.strokeStyle = "#ffffff";
+	ctx.lineWidth = r * .13;
+	ctx.stroke();
+	ctx.lineWidth = r * .22;
+	ctx.lineCap = "round";
+	ctx.lineJoin = "round";
+	ctx.beginPath();
+	ctx.moveTo(x - r * .45, y + r * .02);
+	ctx.lineTo(x - r * .12, y + r * .34);
+	ctx.lineTo(x + r * .48, y - r * .3);
+	ctx.stroke();
+}
+function drawCard(ctx, quiz, s, l, index) {
+	const key = OPTION_KEYS[index];
+	const p = clamp01$2(s.optionsIn[index]);
+	if (p <= 0) return;
+	const u = l.u;
+	const card = l.cards[index];
+	const isCorrect = key === quiz.correct;
+	const reveal = clamp01$2(s.reveal);
+	const win = isCorrect ? reveal : 0;
+	const lose = isCorrect ? 0 : reveal;
+	const reading = s.beat?.kind === "read-option" && s.beat.option === key ? clamp01$2((s.t - s.beat.start) / .25) : 0;
+	const color = BADGE_COLORS[index];
+	const radius = 38 * u;
+	const scale = .82 + .18 * p + Math.sin(p * Math.PI) * .06 + reading * .035 + win * (.035 + Math.sin(s.t * 6) * .006) - lose * .025;
+	ctx.save();
+	ctx.globalAlpha = clamp01$2(p * 1.5);
+	ctx.translate(card.x + card.w / 2, card.y + card.h / 2 + (1 - p) * 80 * u);
+	ctx.scale(scale, scale);
+	ctx.translate(-(card.x + card.w / 2), -(card.y + card.h / 2));
+	if (win > 0) setShadow(ctx, "rgba(31,212,126,0.95)", 56 * u * win);
+	else if (reading > 0) setShadow(ctx, color, 50 * u * reading);
+	else setShadow(ctx, "rgba(8,2,35,0.5)", 30 * u, 14 * u);
+	ctx.fillStyle = "#ffffff";
+	roundRect(ctx, card.x, card.y, card.w, card.h, radius);
+	ctx.fill();
+	clearShadow(ctx);
+	const f = FRAME * u;
+	const photo = {
+		x: card.x + f,
+		y: card.y + f,
+		w: card.w - f * 2,
+		h: card.h - f * 2
+	};
+	ctx.save();
+	roundRect(ctx, photo.x, photo.y, photo.w, photo.h, radius - f);
+	ctx.clip();
+	drawPhoto(ctx, quiz, key, photo, u);
+	const label = quiz.imageOptions[key].label.trim();
+	if (label && reveal <= 0) {
+		const scrimH = 130 * u;
+		const top = photo.y + photo.h - scrimH;
+		ctx.fillStyle = linear(ctx, 0, top, 0, photo.y + photo.h, win > .5 ? [
+			"rgba(5,110,60,0)",
+			"rgba(5,120,66,0.88)",
+			"rgba(5,110,60,0.97)"
+		] : [
+			"rgba(14,6,45,0)",
+			"rgba(14,6,45,0.72)",
+			"rgba(14,6,45,0.92)"
+		]);
+		ctx.fillRect(photo.x, top, photo.w, scrimH);
+		ctx.fillStyle = "#ffffff";
+		centeredText(ctx, label, photo.x + photo.w / 2, photo.y + photo.h - 48 * u, photo.w - 48 * u, 78 * u, 50 * u);
+	}
+	if (lose > 0) {
+		ctx.fillStyle = `rgba(20,10,55,${.66 * lose})`;
+		ctx.fillRect(photo.x, photo.y, photo.w, photo.h);
+	}
+	if (win >= 1) {
+		const sweep = s.t % 1.8 / 1.8 * 2.4 - .7;
+		const x = photo.x + photo.w * sweep;
+		ctx.fillStyle = linear(ctx, x - 90 * u, photo.y, x + 90 * u, photo.y + 70 * u, [
+			"rgba(255,255,255,0)",
+			"rgba(255,255,255,0.38)",
+			"rgba(255,255,255,0)"
+		]);
+		ctx.fillRect(photo.x, photo.y, photo.w, photo.h);
+	}
+	ctx.restore();
+	ctx.strokeStyle = "rgba(29,17,71,0.14)";
+	ctx.lineWidth = 2 * u;
+	roundRect(ctx, photo.x, photo.y, photo.w, photo.h, radius - f);
+	ctx.stroke();
+	if (win > 0 || reading > 0) {
+		ctx.strokeStyle = win > 0 ? GREEN : color;
+		ctx.lineWidth = 12 * u;
+		roundRect(ctx, card.x, card.y, card.w, card.h, radius);
+		ctx.stroke();
+	}
+	const br = 40 * u;
+	const bx = card.x + 52 * u;
+	const by = card.y + 52 * u;
+	ctx.globalAlpha *= 1 - lose * .45;
+	setShadow(ctx, "rgba(8,2,35,0.45)", 14 * u, 5 * u);
+	ctx.fillStyle = color;
+	ctx.beginPath();
+	ctx.arc(bx, by, br, 0, TAU$3);
+	ctx.fill();
+	clearShadow(ctx);
+	ctx.strokeStyle = "#ffffff";
+	ctx.lineWidth = 6 * u;
+	ctx.stroke();
+	ctx.fillStyle = "#ffffff";
+	ctx.font = `800 ${48 * u}px ${FONT}`;
+	ctx.textAlign = "center";
+	ctx.textBaseline = "middle";
+	ctx.fillText(key, bx, by + 3 * u);
+	if (win > 0) drawCheck(ctx, card.x + card.w - 58 * u, card.y + 58 * u, 48 * u * (win + Math.sin(win * Math.PI) * .25));
+	ctx.restore();
+}
+/** Background grade, title, question and the four answer cards. */
+function drawImageScene(ctx, quiz, s, w, h) {
+	const l = getImageLayout(w, h);
+	drawBackdrop(ctx, w, h, l.u, s.t);
+	drawTitle(ctx, quiz, s, l);
+	drawQuestion(ctx, quiz, s, l);
+	const order = OPTION_KEYS.map((_, i) => i).sort((a, b) => Number(OPTION_KEYS[a] === quiz.correct) - Number(OPTION_KEYS[b] === quiz.correct));
+	for (const i of order) drawCard(ctx, quiz, s, l, i);
+}
+function drawImageStatus(ctx, quiz, s, w, h) {
+	const l = getImageLayout(w, h);
+	const { x, y, r } = l.status;
+	const u = l.u;
+	ctx.save();
+	ctx.translate(x, y);
+	ctx.textAlign = "center";
+	ctx.textBaseline = "middle";
+	if (s.countdown != null && s.countdown > 0 && s.beat?.kind === "countdown") {
+		const left = 1 - clamp01$2((s.t - s.beat.start) / s.beat.dur);
+		const color = left > .4 ? GOLD : left > .2 ? "#ff8a2a" : CORAL;
+		setShadow(ctx, "rgba(8,2,35,0.55)", 30 * u, 12 * u);
+		ctx.fillStyle = "#1d1147";
+		ctx.beginPath();
+		ctx.arc(0, 0, r, 0, TAU$3);
+		ctx.fill();
+		clearShadow(ctx);
+		ctx.lineWidth = r * .15;
+		ctx.lineCap = "round";
+		ctx.strokeStyle = "rgba(255,255,255,0.16)";
+		ctx.beginPath();
+		ctx.arc(0, 0, r * .82, 0, TAU$3);
+		ctx.stroke();
+		ctx.strokeStyle = color;
+		ctx.beginPath();
+		ctx.arc(0, 0, r * .82, -Math.PI / 2, -Math.PI / 2 + TAU$3 * left);
+		ctx.stroke();
+		const beat = 1.22 - Math.min(1, s.countdownPulse * 3) * .22;
+		ctx.scale(beat, beat);
+		ctx.fillStyle = "#ffffff";
+		ctx.font = `800 ${r * .98}px ${FONT}`;
+		ctx.fillText(String(s.countdown), 0, r * .07);
+	} else if (s.reveal > 0) {
+		const p = clamp01$2(s.reveal);
+		const pop = p + Math.sin(p * Math.PI) * .18;
+		ctx.scale(pop, pop);
+		setShadow(ctx, "rgba(31,212,126,0.8)", 45 * u);
+		ctx.fillStyle = linear(ctx, 0, -r, 0, r, ["#4cf0a3", "#0c9c56"]);
+		ctx.beginPath();
+		ctx.arc(0, 0, r, 0, TAU$3);
+		ctx.fill();
+		clearShadow(ctx);
+		ctx.strokeStyle = "#ffffff";
+		ctx.lineWidth = 10 * u;
+		ctx.stroke();
+		ctx.fillStyle = "#ffffff";
+		ctx.font = `800 ${r * 1.15}px ${FONT}`;
+		ctx.fillText(quiz.correct, 0, r * .08);
+	}
+	ctx.restore();
+}
 function Thumb({ scene, selected, onSelect }) {
 	const ref = (0, import_react.useRef)(null);
 	(0, import_react.useEffect)(() => {
@@ -1887,13 +2302,45 @@ function QuizTypeSelector({ value, onChange }) {
 		]
 	});
 }
+var IMAGE_BADGE = {
+	A: "bg-[#f0528a]",
+	B: "bg-[#0fb996]",
+	C: "bg-[#f59e0b]",
+	D: "bg-[#4f7cf7]"
+};
+var MAX_IMAGE_SIDE = 2048;
+/** Read an upload and shrink very large photos: still sharp at 4K, much lighter to animate. */
+async function readImage(file) {
+	const dataUrl = await new Promise((resolve, reject) => {
+		const reader = new FileReader();
+		reader.onload = () => resolve(String(reader.result ?? ""));
+		reader.onerror = () => reject(reader.error);
+		reader.readAsDataURL(file);
+	});
+	const image = new Image();
+	image.src = dataUrl;
+	await image.decode();
+	const ratio = MAX_IMAGE_SIDE / Math.max(image.naturalWidth, image.naturalHeight);
+	if (!(ratio < 1)) return dataUrl;
+	const canvas = document.createElement("canvas");
+	canvas.width = Math.round(image.naturalWidth * ratio);
+	canvas.height = Math.round(image.naturalHeight * ratio);
+	const ctx = canvas.getContext("2d");
+	if (!ctx) return dataUrl;
+	ctx.imageSmoothingQuality = "high";
+	ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+	return canvas.toDataURL(file.type === "image/jpeg" ? "image/jpeg" : "image/png", .92);
+}
 var OPTION_TINT = {
 	A: "bg-[#ff8fab]",
 	B: "bg-[#4dd4ac]",
 	C: "bg-[#ffc75f]",
 	D: "bg-[#7aa2ff]"
 };
-function QuizEditor({ quiz, onChange, audio, onAudioChange, issues }) {
+function QuizEditor({ quiz, onChange, audio, onAudioChange, issues, orientation = "landscape" }) {
+	const quizRef = (0, import_react.useRef)(quiz);
+	quizRef.current = quiz;
+	const photoAspect = getImagePhotoAspect(orientation);
 	const set = (key, value) => onChange({
 		...quiz,
 		[key]: value
@@ -1905,6 +2352,33 @@ function QuizEditor({ quiz, onChange, audio, onAudioChange, issues }) {
 			[key]: value
 		}
 	});
+	const setImageOption = (key, value) => {
+		const latest = quizRef.current;
+		onChange({
+			...latest,
+			imageOptions: {
+				...latest.imageOptions,
+				[key]: {
+					...latest.imageOptions[key],
+					...value
+				}
+			}
+		});
+	};
+	const uploadImage = async (key, file) => {
+		if (!file) return;
+		try {
+			const src = await readImage(file);
+			setImageOption(key, {
+				src,
+				scale: 1,
+				x: 0,
+				y: 0
+			});
+		} catch {
+			toast.error("That image couldn't be opened. Try a JPG, PNG or WebP file.");
+		}
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-6",
 		children: [
@@ -1956,6 +2430,15 @@ function QuizEditor({ quiz, onChange, audio, onAudioChange, issues }) {
 						className: "font-display text-lg font-extrabold",
 						children: "Quiz editor"
 					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-2 gap-1 rounded-2xl bg-muted p-1",
+						children: [["text", "Text Options"], ["image", "Image Options"]].map(([mode, label]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => set("answerMode", mode),
+							className: `rounded-xl px-3 py-2 text-sm font-bold transition ${quiz.answerMode === mode ? "bg-primary text-primary-foreground shadow" : "text-muted-foreground"}`,
+							children: label
+						}, mode))
+					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-2",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
@@ -1970,7 +2453,7 @@ function QuizEditor({ quiz, onChange, audio, onAudioChange, issues }) {
 							className: "rounded-2xl text-base"
 						})]
 					}),
-					OPTION_KEYS.map((key) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					quiz.answerMode === "text" ? OPTION_KEYS.map((key) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-2",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Label, {
 							htmlFor: `opt-${key}`,
@@ -1988,7 +2471,115 @@ function QuizEditor({ quiz, onChange, audio, onAudioChange, issues }) {
 								className: "rounded-2xl text-base"
 							})]
 						})]
-					}, key)),
+					}, key)) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-2 gap-3",
+						children: OPTION_KEYS.map((key) => {
+							const option = quiz.imageOptions[key];
+							const correct = quiz.correct === key;
+							const position = `${50 - option.x * 1.25}% ${50 - option.y * 1.25}%`;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: `space-y-2 rounded-3xl border-2 bg-background p-2 shadow-sm transition ${correct ? "border-emerald-500 ring-4 ring-emerald-200" : "border-border"}`,
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "relative",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+												className: "relative grid cursor-pointer place-items-center overflow-hidden rounded-2xl bg-muted focus-within:ring-2 focus-within:ring-primary",
+												style: { aspectRatio: photoAspect },
+												children: [option.src ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+													src: option.src,
+													alt: option.label || `Option ${key}`,
+													className: "absolute inset-0 h-full w-full",
+													style: {
+														objectFit: "cover",
+														objectPosition: position,
+														transformOrigin: position,
+														transform: `scale(${option.scale})`
+													}
+												}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "flex flex-col items-center gap-1 text-xs font-bold text-muted-foreground",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "size-5" }), " Upload image"]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "file",
+													accept: "image/*",
+													"aria-label": `Upload image for option ${key}`,
+													className: "absolute inset-0 cursor-pointer opacity-0",
+													onChange: (e) => {
+														uploadImage(key, e.target.files?.[0]);
+														e.target.value = "";
+													}
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: `pointer-events-none absolute left-1.5 top-1.5 grid size-8 place-items-center rounded-full border-2 border-white font-display text-sm font-extrabold text-white shadow ${IMAGE_BADGE[key]}`,
+												children: key
+											}),
+											correct && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "pointer-events-none absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded-full bg-emerald-500 px-2 py-0.5 text-xs font-bold text-white shadow",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "size-3" }), " Correct"]
+											}),
+											option.src && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												"aria-label": `Remove image ${key}`,
+												onClick: () => setImageOption(key, {
+													src: "",
+													scale: 1,
+													x: 0,
+													y: 0
+												}),
+												className: "absolute right-1.5 top-1.5 grid size-8 place-items-center rounded-full bg-black/60 text-white hover:bg-black/80",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "size-4" })
+											})
+										]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										value: option.label,
+										placeholder: "Optional label",
+										"aria-label": `Label for option ${key}`,
+										onChange: (e) => setImageOption(key, { label: e.target.value }),
+										className: "rounded-xl"
+									}),
+									option.src && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "space-y-1 px-1 text-xs text-muted-foreground",
+										children: [
+											[
+												"Zoom",
+												"scale",
+												1,
+												2.5,
+												.05
+											],
+											[
+												"Left / right",
+												"x",
+												-40,
+												40,
+												1
+											],
+											[
+												"Up / down",
+												"y",
+												-40,
+												40,
+												1
+											]
+										].map(([name, field, min, max, step]) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+											className: "block",
+											children: [name, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "range",
+												min,
+												max,
+												step,
+												value: option[field],
+												onChange: (e) => setImageOption(key, { [field]: Number(e.target.value) }),
+												className: "w-full accent-primary"
+											})]
+										}, field))
+									})
+								]
+							}, key);
+						})
+					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-2",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, { children: "Correct answer" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -2086,7 +2677,7 @@ function QuizEditor({ quiz, onChange, audio, onAudioChange, issues }) {
 						onChange: (e) => set("explanation", e.target.value),
 						className: "rounded-2xl"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					quiz.answerMode === "text" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center justify-between rounded-2xl bg-muted px-4 py-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
 							htmlFor: "show-board",
@@ -4006,76 +4597,6 @@ var OPTION_COLORS = [
 	"#ffc75f",
 	"#7aa2ff"
 ];
-function roundRect(ctx, x, y, w, h, r) {
-	ctx.beginPath();
-	ctx.moveTo(x + r, y);
-	ctx.arcTo(x + w, y, x + w, y + h, r);
-	ctx.arcTo(x + w, y + h, x, y + h, r);
-	ctx.arcTo(x, y + h, x, y, r);
-	ctx.arcTo(x, y, x + w, y, r);
-	ctx.closePath();
-}
-function wrapLines(ctx, text, maxW) {
-	const lines = [];
-	const paragraphs = text.split(/\r?\n/);
-	for (const paragraph of paragraphs) {
-		const words = paragraph.trim().split(/\s+/).filter(Boolean);
-		let line = "";
-		for (const word of words) {
-			const next = line ? `${line} ${word}` : word;
-			if (ctx.measureText(next).width <= maxW) {
-				line = next;
-				continue;
-			}
-			if (line) lines.push(line);
-			line = "";
-			for (const character of word) {
-				const part = line + character;
-				if (line && ctx.measureText(part).width > maxW) {
-					lines.push(line);
-					line = character;
-				} else line = part;
-			}
-		}
-		if (line) lines.push(line);
-		if (!words.length) lines.push("");
-	}
-	return lines.length ? lines : [""];
-}
-function fitText(ctx, text, maxW, maxH, startSize, weight = "800", family = "'Baloo 2', 'Nunito', system-ui, sans-serif") {
-	const minSize = Math.min(12, startSize);
-	let size = startSize;
-	let lines = [];
-	for (; size >= minSize; size -= 1) {
-		ctx.font = `${weight} ${size}px ${family}`;
-		lines = wrapLines(ctx, text, maxW);
-		if (lines.length * size * 1.22 <= maxH) break;
-	}
-	while (size > 4) {
-		ctx.font = `${weight} ${size}px ${family}`;
-		lines = wrapLines(ctx, text, maxW);
-		if (lines.length * size * 1.22 <= maxH) break;
-		size -= .5;
-	}
-	ctx.font = `${weight} ${size}px ${family}`;
-	lines = wrapLines(ctx, text, maxW);
-	return {
-		size,
-		lines
-	};
-}
-var fitTextCache = /* @__PURE__ */ new Map();
-function fitTextCached(ctx, text, maxW, maxH, startSize, weight = "800", family = "'Baloo 2', 'Nunito', system-ui, sans-serif") {
-	const key = `${text}|${Math.round(maxW)}|${Math.round(maxH)}|${Math.round(startSize)}|${weight}|${family}`;
-	const cached = fitTextCache.get(key);
-	if (cached) {
-		ctx.font = `${weight} ${cached.size}px ${family}`;
-		return cached;
-	}
-	const result = fitText(ctx, text, maxW, maxH, startSize, weight, family);
-	fitTextCache.set(key, result);
-	return result;
-}
 var layoutCache = null;
 function computeLayout(w, h) {
 	const key = `${w}x${h}`;
@@ -4469,6 +4990,8 @@ function drawCharacterLit(ctx, characterId, x, y, size, look, tint, tintAlpha, w
 function drawFrame(ctx, quiz, s, w, h, runKey = 0) {
 	const t = s.t;
 	const l = computeLayout(w, h);
+	const image = quiz.answerMode === "image" ? getImageLayout(w, h) : null;
+	const host = image ? image.character : l.owl;
 	ctx.save();
 	ctx.clearRect(0, 0, w, h);
 	if (s.cameraZoom !== 1) {
@@ -4478,24 +5001,27 @@ function drawFrame(ctx, quiz, s, w, h, runKey = 0) {
 	}
 	const scene = getScene(quiz.background);
 	scene.draw(ctx, w, h, t);
-	drawBoard(ctx, quiz, s, l, t, scene.dark);
-	const charX = l.owl.x + s.owlX * (l.portrait ? w * .22 : w * .12);
+	if (image) drawImageScene(ctx, quiz, s, w, h);
+	else drawBoard(ctx, quiz, s, l, t, scene.dark);
+	const sway = image && s.beat?.kind !== "enter" ? w * (l.portrait ? .08 : .03) : w * (l.portrait ? .22 : .12);
+	const charX = host.x + s.owlX * sway;
 	ctx.save();
 	ctx.globalAlpha = clamp01$1(s.owlEnter * 1.4);
-	const rim = ctx.createRadialGradient(charX, l.owl.y - l.owl.size * .45, l.owl.size * .1, charX, l.owl.y - l.owl.size * .45, l.owl.size * .85);
+	const rim = ctx.createRadialGradient(charX, host.y - host.size * .45, host.size * .1, charX, host.y - host.size * .45, host.size * .85);
 	rim.addColorStop(0, scene.light.rim);
 	rim.addColorStop(1, "rgba(255,255,255,0)");
 	ctx.save();
 	ctx.globalAlpha *= scene.light.rimAlpha;
 	ctx.fillStyle = rim;
 	ctx.beginPath();
-	ctx.arc(charX, l.owl.y - l.owl.size * .45, l.owl.size * .85, 0, TAU);
+	ctx.arc(charX, host.y - host.size * .45, host.size * .85, 0, TAU);
 	ctx.fill();
 	ctx.restore();
-	drawCharacterLit(ctx, quiz.character, charX, l.owl.y, l.owl.size, poseToLook(s, t), scene.light.tint, scene.light.tintAlpha, w, h);
+	drawCharacterLit(ctx, quiz.character, charX, host.y, host.size, poseToLook(s, t), scene.light.tint, scene.light.tintAlpha, w, h);
 	ctx.restore();
-	if (s.pose === "think" || s.reaction === "thinking") drawThoughtBubble(ctx, charX - l.owl.size * .42, l.owl.y - l.owl.size * 1.05, l.owl.size * .11, t);
-	drawCountdown(ctx, s, w, h, l);
+	if (s.pose === "think" || s.reaction === "thinking") drawThoughtBubble(ctx, charX - host.size * .42, host.y - host.size * 1.05, host.size * .11, t);
+	if (image) drawImageStatus(ctx, quiz, s, w, h);
+	else drawCountdown(ctx, s, w, h, l);
 	drawCelebration(ctx, s, w, h, runKey);
 	ctx.restore();
 }
@@ -4580,7 +5106,7 @@ function buildTimeline(quiz, seed = Date.now(), isFirstQuestion = true) {
 		label: "Options appear"
 	});
 	for (const key of OPTION_KEYS) {
-		const text = `${key}. ${quiz.options[key]}`;
+		const text = quiz.answerMode === "image" ? quiz.imageOptions[key]?.label.trim() ? `${key}. ${quiz.imageOptions[key].label.trim()}` : `Option ${key}.` : `${key}. ${quiz.options[key]}`;
 		push({
 			kind: "read-option",
 			dur: Math.max(1.5, speakTime(text) * .8),
@@ -4600,7 +5126,7 @@ function buildTimeline(quiz, seed = Date.now(), isFirstQuestion = true) {
 	push({
 		kind: "reveal",
 		dur: 2.2,
-		say: `Yay! It's ${quiz.options[quiz.correct]}!`,
+		say: `Yay! It's ${quiz.answerMode === "image" ? quiz.imageOptions[quiz.correct]?.label.trim() || `option ${quiz.correct}` : quiz.options[quiz.correct]}!`,
 		scene: isFirstQuestion ? 9 : 7,
 		label: "Answer reveal"
 	});
@@ -5120,12 +5646,15 @@ async function renderVideo(opts) {
 		seed: timeline.seed
 	};
 	const runKey = Math.random();
+	let lastVideoTimestamp = -1;
 	const drawAt = (time) => {
 		drawFrame(ctx, quiz, getState(runtimeTimeline, quiz, Math.max(0, time)), width, height, runKey);
 	};
 	const addVideoFrame = async (time) => {
 		const safeTime = Math.max(0, time);
 		drawAt(safeTime);
+		if (safeTime <= lastVideoTimestamp) return;
+		lastVideoTimestamp = safeTime;
 		await videoSource.add(safeTime);
 	};
 	const renderBeatFixed = async (beat) => {
@@ -5155,10 +5684,12 @@ async function renderVideo(opts) {
 	const renderBeatSpeech = async (beat, estimatedFallbackDur) => {
 		const start = performance_default.now();
 		let running = true;
+		let lastElapsed = 0;
 		const drawLoop = async () => {
 			while (running) {
 				if (opts.signal?.cancelled) return;
 				const elapsed = (performance_default.now() - start) / 1e3;
+				lastElapsed = elapsed;
 				await addVideoFrame(beat.start + elapsed);
 				await nextFrame();
 			}
@@ -5167,7 +5698,7 @@ async function renderVideo(opts) {
 		const spokenSeconds = await audio.speak(beat.say, quiz.language, audioSettings);
 		running = false;
 		await loopPromise;
-		const actualDur = Math.max(.25, spokenSeconds > 0 ? spokenSeconds : estimatedFallbackDur);
+		const actualDur = Math.max(.25, spokenSeconds > 0 ? spokenSeconds : estimatedFallbackDur, lastElapsed);
 		await addVideoFrame(beat.start + actualDur - .001);
 		console.log("[export] Speech beat actual duration:", beat.kind, actualDur.toFixed(2) + "s", spokenSeconds > 0 ? "(measured)" : "(fallback estimate — no audio played)");
 		return actualDur;
@@ -5962,7 +6493,12 @@ function validateQuiz(quiz) {
 		level: "error",
 		message: "Question cannot be empty."
 	});
-	for (const key of OPTION_KEYS) if (!quiz.options[key].trim()) issues.push({
+	if (quiz.answerMode === "image") {
+		for (const key of OPTION_KEYS) if (!quiz.imageOptions[key]?.src) issues.push({
+			level: "error",
+			message: `Image option ${key} is required.`
+		});
+	} else for (const key of OPTION_KEYS) if (!quiz.options[key].trim()) issues.push({
 		level: "error",
 		message: `Option ${key} is required.`
 	});
@@ -5970,18 +6506,20 @@ function validateQuiz(quiz) {
 		level: "error",
 		message: "Select the correct answer."
 	});
-	else if (!quiz.options[quiz.correct]?.trim()) issues.push({
+	else if (quiz.answerMode === "image" ? !quiz.imageOptions[quiz.correct]?.src : !quiz.options[quiz.correct]?.trim()) issues.push({
 		level: "error",
-		message: `Correct answer ${quiz.correct} has no text.`
+		message: `Correct answer ${quiz.correct} is incomplete.`
 	});
 	if (quiz.question.length > 110) issues.push({
 		level: "warning",
 		message: "Question is quite long — it may be shown very small."
 	});
-	for (const key of OPTION_KEYS) if (quiz.options[key].length > 32) issues.push({
-		level: "warning",
-		message: `Option ${key} is long and will shrink to fit.`
-	});
+	if (quiz.answerMode === "text") {
+		for (const key of OPTION_KEYS) if (quiz.options[key].length > 32) issues.push({
+			level: "warning",
+			message: `Option ${key} is long and will shrink to fit.`
+		});
+	}
 	if (quiz.showExplanation && !quiz.explanation.trim()) issues.push({
 		level: "warning",
 		message: "Explanation is ON but empty — it will be skipped."
@@ -5989,32 +6527,6 @@ function validateQuiz(quiz) {
 	return issues;
 }
 var hasErrors = (issues) => issues.some((i) => i.level === "error");
-var Route = createFileRoute("/")({
-	head: () => ({ meta: [
-		{ title: "Owl Quiz Studio — Kids GK Quiz Video Generator" },
-		{
-			name: "description",
-			content: "Create animated 1080p kids general-knowledge quiz videos with a cute 3D owl mascot, countdown, answer reveal and confetti celebration."
-		},
-		{
-			property: "og:title",
-			content: "Owl Quiz Studio — Kids GK Quiz Video Generator"
-		},
-		{
-			property: "og:description",
-			content: "Type a question, hit create, and export a polished animated kids quiz video in landscape or portrait."
-		},
-		{
-			property: "og:type",
-			content: "website"
-		},
-		{
-			name: "twitter:card",
-			content: "summary_large_image"
-		}
-	] }),
-	component: Studio
-});
 var DEFAULT_AUDIO = {
 	voice: "Cute Child",
 	voiceVolume: 1,
@@ -6047,6 +6559,9 @@ function Studio() {
 		if (audioRef.current?.hasContext) audioRef.current.apply(audioSettings);
 	}, [audioSettings]);
 	(0, import_react.useEffect)(() => () => audioRef.current?.dispose(), []);
+	(0, import_react.useEffect)(() => {
+		preloadQuizImages(quiz);
+	}, [quiz]);
 	const start = (0, import_react.useCallback)((fresh) => {
 		if (blocked) {
 			toast.error("Please fix the highlighted fields first.");
@@ -6071,6 +6586,7 @@ function Studio() {
 			percent: 0
 		});
 		try {
+			await preloadQuizImages(quiz);
 			const { width, height } = getVideoDimensions(videoQuality, orientation);
 			const { blob, extension } = await renderVideo({
 				quiz,
@@ -6129,16 +6645,16 @@ function Studio() {
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
-				className: "mx-auto grid max-w-[1500px] grid-cols-1 gap-6 px-5 pb-12 lg:grid-cols-[400px_1fr]",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CsvBatchPanel, {
+				className: `mx-auto grid max-w-[1500px] grid-cols-1 gap-6 px-5 pb-12 ${quiz.answerMode === "image" ? "lg:grid-cols-[360px_minmax(0,1fr)]" : "lg:grid-cols-[400px_1fr]"}`,
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: quiz.answerMode === "image" ? "min-w-0 space-y-6" : "contents",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CsvBatchPanel, {
 						baseQuiz: quiz,
 						orientation,
 						videoQuality,
 						audio: audioRef.current,
 						audioSettings
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuizEditor, {
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuizEditor, {
 						quiz,
 						onChange: (q) => {
 							setQuiz(q);
@@ -6147,214 +6663,199 @@ function Studio() {
 						},
 						audio: audioSettings,
 						onAudioChange: setAudioSettings,
-						issues
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-						className: "space-y-4",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							ref: stageRef,
-							className: "rounded-3xl bg-card p-4 shadow-[var(--shadow-soft)]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: `mx-auto ${orientation === "landscape" ? "aspect-video w-full" : "aspect-[9/16] max-h-[70vh]"}`,
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuizPlayer, {
-									quiz,
-									timeline,
-									orientation,
-									playing,
-									time,
-									audio: audioRef.current,
-									audioSettings,
-									onTime: setTime,
-									onEnded: () => setPlaying(false)
+						issues,
+						orientation
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "space-y-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						ref: stageRef,
+						className: quiz.answerMode === "image" ? "w-full" : "rounded-3xl bg-card p-4 shadow-[var(--shadow-soft)]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: `mx-auto ${orientation === "landscape" ? "aspect-video w-full" : "aspect-[9/16] max-h-[70vh]"}`,
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuizPlayer, {
+								quiz,
+								timeline,
+								orientation,
+								playing,
+								time,
+								audio: audioRef.current,
+								audioSettings,
+								onTime: setTime,
+								onEnded: () => setPlaying(false)
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-4 flex flex-wrap items-center gap-3",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+									variant: "fun",
+									size: "lg",
+									disabled: rendering,
+									onClick: () => playing ? setPlaying(false) : start(false),
+									children: [
+										playing ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, {}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, {}),
+										" ",
+										playing ? "Pause" : "Preview question"
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+									variant: "outline",
+									className: "rounded-2xl",
+									onClick: () => start(true),
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {}), " Replay"]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+									variant: "outline",
+									className: "rounded-2xl",
+									onClick: () => {
+										setPlaying(false);
+										document.getElementById("question")?.focus();
+									},
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, {}), " Edit quiz"]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex min-w-[220px] flex-1 items-center gap-3",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "w-10 text-right text-xs tabular-nums text-muted-foreground",
+											children: fmt(time)
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
+											value: [time],
+											max: timeline.duration,
+											step: .05,
+											onValueChange: ([v]) => {
+												setPlaying(false);
+												setTime(v ?? 0);
+											}
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "w-10 text-xs tabular-nums text-muted-foreground",
+											children: fmt(timeline.duration)
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+									variant: "ghost",
+									size: "icon",
+									className: "rounded-2xl",
+									onClick: () => setAudioSettings((a) => ({
+										...a,
+										muted: !a.muted
+									})),
+									children: audioSettings.muted ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, {}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+									variant: "ghost",
+									size: "icon",
+									className: "rounded-2xl",
+									onClick: () => stageRef.current?.requestFullscreen?.(),
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, {})
 								})
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mt-4 flex flex-wrap items-center gap-3",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-										variant: "fun",
-										size: "lg",
-										disabled: rendering,
-										onClick: () => playing ? setPlaying(false) : start(false),
-										children: [
-											playing ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, {}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, {}),
-											" ",
-											playing ? "Pause" : "Preview question"
-										]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-										variant: "outline",
-										className: "rounded-2xl",
-										onClick: () => start(true),
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {}), " Replay"]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-										variant: "outline",
-										className: "rounded-2xl",
+							]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid gap-4 md:grid-cols-[1fr_320px]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								className: "mb-3 font-display text-lg font-extrabold",
+								children: "Scene timeline"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "flex flex-wrap gap-2",
+								children: timeline.beats.map((b, i) => {
+									const active = time >= b.start && time < b.start + b.dur;
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										onClick: () => {
 											setPlaying(false);
-											document.getElementById("question")?.focus();
+											setTime(b.start + .01);
 										},
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, {}), " Edit quiz"]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex min-w-[220px] flex-1 items-center gap-3",
+										className: `rounded-2xl px-3 py-2 text-xs font-bold transition-colors ${active ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-accent"}`,
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "w-10 text-right text-xs tabular-nums text-muted-foreground",
-												children: fmt(time)
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
-												value: [time],
-												max: timeline.duration,
-												step: .05,
-												onValueChange: ([v]) => {
-													setPlaying(false);
-													setTime(v ?? 0);
-												}
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "w-10 text-xs tabular-nums text-muted-foreground",
-												children: fmt(timeline.duration)
-											})
+											b.scene,
+											". ",
+											b.label
 										]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-										variant: "ghost",
-										size: "icon",
-										className: "rounded-2xl",
-										onClick: () => setAudioSettings((a) => ({
-											...a,
-											muted: !a.muted
-										})),
-										children: audioSettings.muted ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, {}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {})
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-										variant: "ghost",
-										size: "icon",
-										className: "rounded-2xl",
-										onClick: () => stageRef.current?.requestFullscreen?.(),
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, {})
-									})
-								]
+									}, i);
+								})
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "grid gap-4 md:grid-cols-[1fr_320px]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-									className: "mb-3 font-display text-lg font-extrabold",
-									children: "Scene timeline"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "flex flex-wrap gap-2",
-									children: timeline.beats.map((b, i) => {
-										const active = time >= b.start && time < b.start + b.dur;
-										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											onClick: () => {
-												setPlaying(false);
-												setTime(b.start + .01);
-											},
-											className: `rounded-2xl px-3 py-2 text-xs font-bold transition-colors ${active ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-accent"}`,
-											children: [
-												b.scene,
-												". ",
-												b.label
-											]
-										}, i);
-									})
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "space-y-3 rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-										className: "font-display text-lg font-extrabold",
-										children: "Export"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-										className: "block text-sm font-bold",
-										htmlFor: "video-quality",
-										children: "Video quality"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
-										id: "video-quality",
-										value: videoQuality,
-										disabled: rendering,
-										onChange: (event) => setVideoQuality(event.target.value),
-										className: "h-10 w-full rounded-xl border border-input bg-background px-3 text-sm font-semibold",
+							className: "space-y-3 rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+									className: "font-display text-lg font-extrabold",
+									children: "Export"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									className: "block text-sm font-bold",
+									htmlFor: "video-quality",
+									children: "Video quality"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+									id: "video-quality",
+									value: videoQuality,
+									disabled: rendering,
+									onChange: (event) => setVideoQuality(event.target.value),
+									className: "h-10 w-full rounded-xl border border-input bg-background px-3 text-sm font-semibold",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+											value: "1080p",
+											children: "1080p · Full HD"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+											value: "2k",
+											children: "2K · QHD"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+											value: "4k",
+											children: "4K · Ultra HD"
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "text-sm text-muted-foreground",
+									children: [
+										getVideoDimensions(videoQuality, orientation).width,
+										" × ",
+										getVideoDimensions(videoQuality, orientation).height,
+										" · 30fps"
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+									variant: "hero",
+									size: "lg",
+									className: "w-full",
+									disabled: rendering,
+									onClick: onRender,
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, {}),
+										" ",
+										rendering ? "Rendering…" : "Render video"
+									]
+								}),
+								progress && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "space-y-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Progress, { value: progress.percent }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "text-sm font-bold text-foreground",
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-												value: "1080p",
-												children: "1080p · Full HD"
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-												value: "2k",
-												children: "2K · QHD"
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-												value: "4k",
-												children: "4K · Ultra HD"
-											})
-										]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-										className: "text-sm text-muted-foreground",
-										children: [
-											getVideoDimensions(videoQuality, orientation).width,
-											" × ",
-											getVideoDimensions(videoQuality, orientation).height,
-											" · 30fps"
-										]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-										variant: "hero",
-										size: "lg",
-										className: "w-full",
-										disabled: rendering,
-										onClick: onRender,
-										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, {}),
+											progress.stage,
 											" ",
-											rendering ? "Rendering…" : "Render video"
+											progress.percent,
+											"%"
 										]
-									}),
-									progress && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "space-y-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Progress, { value: progress.percent }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-											className: "text-sm font-bold text-foreground",
-											children: [
-												progress.stage,
-												" ",
-												progress.percent,
-												"%"
-											]
-										})]
-									}),
-									!rendering && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs text-muted-foreground",
-										children: "Rendering happens in real time in your browser — keep this tab visible until it reaches 100%."
-									})
-								]
-							})]
+									})]
+								}),
+								!rendering && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs text-muted-foreground",
+									children: "Rendering happens in real time in your browser — keep this tab visible until it reaches 100%."
+								})
+							]
 						})]
-					})
-				]
+					})]
+				})]
 			})
 		]
 	});
 }
-var rootRouteChildren = { IndexRoute: Route.update({
-	id: "/",
-	path: "/",
-	getParentRoute: () => Route$1
-}) };
-var routeTree = Route$1._addFileChildren(rootRouteChildren)._addFileTypes();
-var getRouter = () => {
-	const queryClient = new QueryClient();
-	return createRouter({
-		routeTree,
-		context: { queryClient },
-		scrollRestoration: true,
-		defaultPreloadStaleTime: 0
-	});
-};
 //#endregion
-export { getRouter };
+export { Studio as component };

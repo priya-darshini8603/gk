@@ -1,5 +1,7 @@
 import { drawCharacter, poseToLook } from "./characters";
 import { getScene } from "./backgrounds";
+import { fitTextCached, roundRect } from "./canvasText";
+import { drawImageScene, drawImageStatus, getImageLayout } from "./imageMode";
 import { OPTION_KEYS, QUIZ_TYPES, type Quiz } from "./types";
 import type { RenderState } from "./timeline";
 
@@ -7,95 +9,6 @@ const TAU = Math.PI * 2;
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
 const OPTION_COLORS = ["#ff8fab", "#4dd4ac", "#ffc75f", "#7aa2ff"];
-
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
-}
-
-function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxW: number) {
-  const lines: string[] = [];
-  const paragraphs = text.split(/\r?\n/);
-
-  for (const paragraph of paragraphs) {
-    const words = paragraph.trim().split(/\s+/).filter(Boolean);
-    let line = "";
-    for (const word of words) {
-      const next = line ? `${line} ${word}` : word;
-      if (ctx.measureText(next).width <= maxW) {
-        line = next;
-        continue;
-      }
-      if (line) lines.push(line);
-      line = "";
-      for (const character of word) {
-        const part = line + character;
-        if (line && ctx.measureText(part).width > maxW) {
-          lines.push(line);
-          line = character;
-        } else line = part;
-      }
-    }
-    if (line) lines.push(line);
-    if (!words.length) lines.push("");
-  }
-  return lines.length ? lines : [""];
-}
-
-function fitText(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  maxW: number,
-  maxH: number,
-  startSize: number,
-  weight = "800",
-  family = "'Baloo 2', 'Nunito', system-ui, sans-serif",
-) {
-  const minSize = Math.min(12, startSize);
-  let size = startSize;
-  let lines: string[] = [];
-  for (; size >= minSize; size -= 1) {
-    ctx.font = `${weight} ${size}px ${family}`;
-    lines = wrapLines(ctx, text, maxW);
-    if (lines.length * size * 1.22 <= maxH) break;
-  }
-  while (size > 4) {
-    ctx.font = `${weight} ${size}px ${family}`;
-    lines = wrapLines(ctx, text, maxW);
-    if (lines.length * size * 1.22 <= maxH) break;
-    size -= 0.5;
-  }
-  ctx.font = `${weight} ${size}px ${family}`;
-  lines = wrapLines(ctx, text, maxW);
-  return { size, lines };
-}
-
-const fitTextCache = new Map<string, { size: number; lines: string[] }>();
-
-function fitTextCached(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  maxW: number,
-  maxH: number,
-  startSize: number,
-  weight = "800",
-  family = "'Baloo 2', 'Nunito', system-ui, sans-serif",
-) {
-  const key = `${text}|${Math.round(maxW)}|${Math.round(maxH)}|${Math.round(startSize)}|${weight}|${family}`;
-  const cached = fitTextCache.get(key);
-  if (cached) {
-    ctx.font = `${weight} ${cached.size}px ${family}`;
-    return cached;
-  }
-  const result = fitText(ctx, text, maxW, maxH, startSize, weight, family);
-  fitTextCache.set(key, result);
-  return result;
-}
 
 interface Layout {
   board: { x: number; y: number; w: number; h: number };
@@ -531,6 +444,9 @@ export function drawFrame(
 ) {
   const t = s.t;
   const l = computeLayout(w, h);
+  // Image Mode has its own layout so the host never covers an answer photo.
+  const image = quiz.answerMode === "image" ? getImageLayout(w, h) : null;
+  const host = image ? image.character : l.owl;
   ctx.save();
   ctx.clearRect(0, 0, w, h);
   if (s.cameraZoom !== 1) {
@@ -540,18 +456,24 @@ export function drawFrame(
   }
   const scene = getScene(quiz.background);
   scene.draw(ctx, w, h, t);
-  drawBoard(ctx, quiz, s, l, t, scene.dark);
+  if (image) {
+    drawImageScene(ctx, quiz, s, w, h);
+  } else {
+    drawBoard(ctx, quiz, s, l, t, scene.dark);
+  }
 
-  const charX = l.owl.x + s.owlX * (l.portrait ? w * 0.22 : w * 0.12);
+  // In Image Mode the host only travels far while walking in.
+  const sway = image && s.beat?.kind !== "enter" ? w * (l.portrait ? 0.08 : 0.03) : w * (l.portrait ? 0.22 : 0.12);
+  const charX = host.x + s.owlX * sway;
   ctx.save();
   ctx.globalAlpha = clamp01(s.owlEnter * 1.4);
   const rim = ctx.createRadialGradient(
     charX,
-    l.owl.y - l.owl.size * 0.45,
-    l.owl.size * 0.1,
+    host.y - host.size * 0.45,
+    host.size * 0.1,
     charX,
-    l.owl.y - l.owl.size * 0.45,
-    l.owl.size * 0.85,
+    host.y - host.size * 0.45,
+    host.size * 0.85,
   );
   rim.addColorStop(0, scene.light.rim);
   rim.addColorStop(1, "rgba(255,255,255,0)");
@@ -559,15 +481,15 @@ export function drawFrame(
   ctx.globalAlpha *= scene.light.rimAlpha;
   ctx.fillStyle = rim;
   ctx.beginPath();
-  ctx.arc(charX, l.owl.y - l.owl.size * 0.45, l.owl.size * 0.85, 0, TAU);
+  ctx.arc(charX, host.y - host.size * 0.45, host.size * 0.85, 0, TAU);
   ctx.fill();
   ctx.restore();
   drawCharacterLit(
     ctx,
     quiz.character,
     charX,
-    l.owl.y,
-    l.owl.size,
+    host.y,
+    host.size,
     poseToLook(s, t),
     scene.light.tint,
     scene.light.tintAlpha,
@@ -577,10 +499,11 @@ export function drawFrame(
   ctx.restore();
 
   if (s.pose === "think" || s.reaction === "thinking") {
-    drawThoughtBubble(ctx, charX - l.owl.size * 0.42, l.owl.y - l.owl.size * 1.05, l.owl.size * 0.11, t);
+    drawThoughtBubble(ctx, charX - host.size * 0.42, host.y - host.size * 1.05, host.size * 0.11, t);
   }
 
-  drawCountdown(ctx, s, w, h, l);
+  if (image) drawImageStatus(ctx, quiz, s, w, h);
+  else drawCountdown(ctx, s, w, h, l);
   drawCelebration(ctx, s, w, h, runKey);
   ctx.restore();
 }

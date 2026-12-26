@@ -24,16 +24,21 @@ import {
   type Difficulty,
   type Language,
   type OptionKey,
+  type ImageOption,
+  type Orientation,
   type Quiz,
   type QuizTypeId,
   type VoiceStyle,
 } from "@/lib/quiz/types";
 import type { Issue } from "@/lib/quiz/validation";
 import type { BackgroundId } from "@/lib/quiz/backgrounds";
+import { getImagePhotoAspect } from "@/lib/quiz/imageMode";
 import { BackgroundPicker } from "./BackgroundPicker";
 import { CharacterSelector } from "./CharacterSelector";
 import { QuizTypeSelector } from "./QuizTypeSelector";
-import { AlertTriangle, CircleAlert, Music4, Sparkles } from "lucide-react";
+import { AlertTriangle, Check, CircleAlert, Music4, Sparkles, Trash2, Upload } from "lucide-react";
+import { useRef } from "react";
+import { toast } from "sonner";
 
 interface Props {
   quiz: Quiz;
@@ -41,6 +46,41 @@ interface Props {
   audio: AudioSettings;
   onAudioChange: (a: AudioSettings) => void;
   issues: Issue[];
+  /** Used to show image crops in the same shape as the video. */
+  orientation?: Orientation;
+}
+
+const IMAGE_BADGE: Record<OptionKey, string> = {
+  A: "bg-[#f0528a]",
+  B: "bg-[#0fb996]",
+  C: "bg-[#f59e0b]",
+  D: "bg-[#4f7cf7]",
+};
+
+const MAX_IMAGE_SIDE = 2048;
+
+/** Read an upload and shrink very large photos: still sharp at 4K, much lighter to animate. */
+async function readImage(file: File): Promise<string> {
+  const dataUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result ?? ""));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+  const image = new Image();
+  image.src = dataUrl;
+  await image.decode();
+  const ratio = MAX_IMAGE_SIDE / Math.max(image.naturalWidth, image.naturalHeight);
+  if (!(ratio < 1)) return dataUrl;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(image.naturalWidth * ratio);
+  canvas.height = Math.round(image.naturalHeight * ratio);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return dataUrl;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+  // PNG keeps transparency; JPEG keeps photos small.
+  return canvas.toDataURL(file.type === "image/jpeg" ? "image/jpeg" : "image/png", 0.92);
 }
 
 const OPTION_TINT: Record<OptionKey, string> = {
@@ -50,10 +90,33 @@ const OPTION_TINT: Record<OptionKey, string> = {
   D: "bg-[#7aa2ff]",
 };
 
-export function QuizEditor({ quiz, onChange, audio, onAudioChange, issues }: Props) {
+export function QuizEditor({ quiz, onChange, audio, onAudioChange, issues, orientation = "landscape" }: Props) {
+  // Uploads finish later, so they must merge into the newest quiz, not the one at click time.
+  const quizRef = useRef(quiz);
+  quizRef.current = quiz;
+  const photoAspect = getImagePhotoAspect(orientation);
   const set = <K extends keyof Quiz>(key: K, value: Quiz[K]) => onChange({ ...quiz, [key]: value });
   const setOption = (key: OptionKey, value: string) =>
     onChange({ ...quiz, options: { ...quiz.options, [key]: value } });
+  const setImageOption = (key: OptionKey, value: Partial<ImageOption>) => {
+    const latest = quizRef.current;
+    onChange({
+      ...latest,
+      imageOptions: {
+        ...latest.imageOptions,
+        [key]: { ...latest.imageOptions[key], ...value },
+      },
+    });
+  };
+  const uploadImage = async (key: OptionKey, file?: File) => {
+    if (!file) return;
+    try {
+      const src = await readImage(file);
+      setImageOption(key, { src, scale: 1, x: 0, y: 0 });
+    } catch {
+      toast.error("That image couldn't be opened. Try a JPG, PNG or WebP file.");
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -98,6 +161,25 @@ export function QuizEditor({ quiz, onChange, audio, onAudioChange, issues }: Pro
 
       <section className="space-y-4 rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]">
         <h2 className="font-display text-lg font-extrabold">Quiz editor</h2>
+        <div className="grid grid-cols-2 gap-1 rounded-2xl bg-muted p-1">
+          {([
+            ["text", "Text Options"],
+            ["image", "Image Options"],
+          ] as const).map(([mode, label]) => (
+            <button
+              key={mode}
+              type="button"
+              onClick={() => set("answerMode", mode)}
+              className={`rounded-xl px-3 py-2 text-sm font-bold transition ${
+                quiz.answerMode === mode
+                  ? "bg-primary text-primary-foreground shadow"
+                  : "text-muted-foreground"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
         <div className="space-y-2">
           <Label htmlFor="question">Question</Label>
           <Textarea
@@ -110,25 +192,130 @@ export function QuizEditor({ quiz, onChange, audio, onAudioChange, issues }: Pro
           />
         </div>
 
-        {OPTION_KEYS.map((key) => (
-          <div key={key} className="space-y-2">
-            <Label htmlFor={`opt-${key}`}>Option {key}</Label>
-            <div className="flex items-center gap-2">
-              <span
-                className={`grid size-10 shrink-0 place-items-center rounded-2xl font-display text-lg font-extrabold text-white ${OPTION_TINT[key]}`}
-              >
-                {key}
-              </span>
-              <Input
-                id={`opt-${key}`}
-                value={quiz.options[key]}
-                placeholder={`Answer ${key}`}
-                onChange={(e) => setOption(key, e.target.value)}
-                className="rounded-2xl text-base"
-              />
+        {quiz.answerMode === "text" ? (
+          OPTION_KEYS.map((key) => (
+            <div key={key} className="space-y-2">
+              <Label htmlFor={`opt-${key}`}>Option {key}</Label>
+              <div className="flex items-center gap-2">
+                <span
+                  className={`grid size-10 shrink-0 place-items-center rounded-2xl font-display text-lg font-extrabold text-white ${OPTION_TINT[key]}`}
+                >
+                  {key}
+                </span>
+                <Input
+                  id={`opt-${key}`}
+                  value={quiz.options[key]}
+                  placeholder={`Answer ${key}`}
+                  onChange={(e) => setOption(key, e.target.value)}
+                  className="rounded-2xl text-base"
+                />
+              </div>
             </div>
+          ))
+        ) : (
+          <div className="grid grid-cols-2 gap-3">
+            {OPTION_KEYS.map((key) => {
+              const option = quiz.imageOptions[key];
+              const correct = quiz.correct === key;
+              // Same crop maths as the video renderer.
+              const position = `${50 - option.x * 1.25}% ${50 - option.y * 1.25}%`;
+              return (
+                <div
+                  key={key}
+                  className={`space-y-2 rounded-3xl border-2 bg-background p-2 shadow-sm transition ${
+                    correct ? "border-emerald-500 ring-4 ring-emerald-200" : "border-border"
+                  }`}
+                >
+                  <div className="relative">
+                    <label
+                      className="relative grid cursor-pointer place-items-center overflow-hidden rounded-2xl bg-muted focus-within:ring-2 focus-within:ring-primary"
+                      style={{ aspectRatio: photoAspect }}
+                    >
+                      {option.src ? (
+                        <img
+                          src={option.src}
+                          alt={option.label || `Option ${key}`}
+                          className="absolute inset-0 h-full w-full"
+                          style={{
+                            objectFit: "cover",
+                            objectPosition: position,
+                            transformOrigin: position,
+                            transform: `scale(${option.scale})`,
+                          }}
+                        />
+                      ) : (
+                        <span className="flex flex-col items-center gap-1 text-xs font-bold text-muted-foreground">
+                          <Upload className="size-5" /> Upload image
+                        </span>
+                      )}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        aria-label={`Upload image for option ${key}`}
+                        className="absolute inset-0 cursor-pointer opacity-0"
+                        onChange={(e) => {
+                          void uploadImage(key, e.target.files?.[0]);
+                          e.target.value = "";
+                        }}
+                      />
+                    </label>
+                    <span
+                      className={`pointer-events-none absolute left-1.5 top-1.5 grid size-8 place-items-center rounded-full border-2 border-white font-display text-sm font-extrabold text-white shadow ${IMAGE_BADGE[key]}`}
+                    >
+                      {key}
+                    </span>
+                    {correct && (
+                      <span className="pointer-events-none absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded-full bg-emerald-500 px-2 py-0.5 text-xs font-bold text-white shadow">
+                        <Check className="size-3" /> Correct
+                      </span>
+                    )}
+                    {option.src && (
+                      <button
+                        type="button"
+                        aria-label={`Remove image ${key}`}
+                        onClick={() => setImageOption(key, { src: "", scale: 1, x: 0, y: 0 })}
+                        className="absolute right-1.5 top-1.5 grid size-8 place-items-center rounded-full bg-black/60 text-white hover:bg-black/80"
+                      >
+                        <Trash2 className="size-4" />
+                      </button>
+                    )}
+                  </div>
+                  <Input
+                    value={option.label}
+                    placeholder="Optional label"
+                    aria-label={`Label for option ${key}`}
+                    onChange={(e) => setImageOption(key, { label: e.target.value })}
+                    className="rounded-xl"
+                  />
+                  {option.src && (
+                    <div className="space-y-1 px-1 text-xs text-muted-foreground">
+                      {(
+                        [
+                          ["Zoom", "scale", 1, 2.5, 0.05],
+                          ["Left / right", "x", -40, 40, 1],
+                          ["Up / down", "y", -40, 40, 1],
+                        ] as const
+                      ).map(([name, field, min, max, step]) => (
+                        <label key={field} className="block">
+                          {name}
+                          <input
+                            type="range"
+                            min={min}
+                            max={max}
+                            step={step}
+                            value={option[field]}
+                            onChange={(e) => setImageOption(key, { [field]: Number(e.target.value) })}
+                            className="w-full accent-primary"
+                          />
+                        </label>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
-        ))}
+        )}
 
         <div className="space-y-2">
           <Label>Correct answer</Label>
@@ -232,16 +419,18 @@ export function QuizEditor({ quiz, onChange, audio, onAudioChange, issues }: Pro
           />
         )}
 
-        <div className="flex items-center justify-between rounded-2xl bg-muted px-4 py-3">
-          <Label htmlFor="show-board" className="cursor-pointer">
-            Show board
-          </Label>
-          <Switch
-            id="show-board"
-            checked={quiz.showBoard}
-            onCheckedChange={(v) => set("showBoard", v)}
-          />
-        </div>
+        {quiz.answerMode === "text" && (
+          <div className="flex items-center justify-between rounded-2xl bg-muted px-4 py-3">
+            <Label htmlFor="show-board" className="cursor-pointer">
+              Show board
+            </Label>
+            <Switch
+              id="show-board"
+              checked={quiz.showBoard}
+              onCheckedChange={(v) => set("showBoard", v)}
+            />
+          </div>
+        )}
       </section>
 
       <section className="space-y-4 rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]">

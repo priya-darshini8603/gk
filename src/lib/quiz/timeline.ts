@@ -195,7 +195,13 @@ export function buildTimeline(
   });
 
   for (const key of OPTION_KEYS) {
-    const text = `${key}. ${quiz.options[key]}`;
+    // An unlabelled picture is narrated as "Option A", not "A. Image option A".
+    const text =
+      quiz.answerMode === "image"
+        ? quiz.imageOptions[key]?.label.trim()
+          ? `${key}. ${quiz.imageOptions[key].label.trim()}`
+          : `Option ${key}.`
+        : `${key}. ${quiz.options[key]}`;
 
     push({
       kind: "read-option",
@@ -228,7 +234,11 @@ export function buildTimeline(
   push({
     kind: "reveal",
     dur: 2.2,
-    say: `Yay! It's ${quiz.options[quiz.correct]}!`,
+    say: `Yay! It's ${
+      quiz.answerMode === "image"
+        ? quiz.imageOptions[quiz.correct]?.label.trim() || `option ${quiz.correct}`
+        : quiz.options[quiz.correct]
+    }!`,
     scene: isFirstQuestion ? 9 : 7,
     label: "Answer reveal",
   });

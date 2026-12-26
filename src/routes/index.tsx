@@ -21,6 +21,7 @@ import { QuizPlayer } from "@/components/quiz/QuizPlayer";
 import { CsvBatchPanel } from "@/components/quiz/CsvBatchPanel";
 import { AudioEngine } from "@/lib/quiz/audio";
 import { buildTimeline } from "@/lib/quiz/timeline";
+import { preloadQuizImages } from "@/lib/quiz/imageMode";
 import {
   downloadBlob,
   getVideoBitrate,
@@ -117,6 +118,11 @@ function Studio() {
 
   useEffect(() => () => audioRef.current?.dispose(), []);
 
+  // Decode answer images as soon as they are added, ready for preview and export.
+  useEffect(() => {
+    void preloadQuizImages(quiz);
+  }, [quiz]);
+
   const start = useCallback(
     (fresh: boolean) => {
       if (blocked) {
@@ -148,6 +154,7 @@ function Studio() {
     setPlaying(false);
     setProgress({ stage: "Preparing animation...", percent: 0 });
     try {
+      await preloadQuizImages(quiz);
       const { width, height } = getVideoDimensions(videoQuality, orientation);
       const { blob, extension } = await renderVideo({
         quiz,
@@ -214,30 +221,45 @@ function Studio() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-[1500px] grid-cols-1 gap-6 px-5 pb-12 lg:grid-cols-[400px_1fr]">
-        <CsvBatchPanel
-          baseQuiz={quiz}
-          orientation={orientation}
-          videoQuality={videoQuality}
-          audio={audioRef.current!}
-          audioSettings={audioSettings}
-        />
-        <QuizEditor
-          quiz={quiz}
-          onChange={(q) => {
-            setQuiz(q);
-            setPlaying(false);
-            setTime(0);
-          }}
-          audio={audioSettings}
-          onAudioChange={setAudioSettings}
-          issues={issues}
-        />
+      <main
+        className={`mx-auto grid max-w-[1500px] grid-cols-1 gap-6 px-5 pb-12 ${
+          quiz.answerMode === "image"
+            ? "lg:grid-cols-[360px_minmax(0,1fr)]"
+            : "lg:grid-cols-[400px_1fr]"
+        }`}
+      >
+        {/* Image Mode stacks both panels in the left column so the preview gets the wide one.
+            In Text Mode `contents` leaves the grid exactly as it was. */}
+        <div className={quiz.answerMode === "image" ? "min-w-0 space-y-6" : "contents"}>
+          <CsvBatchPanel
+            baseQuiz={quiz}
+            orientation={orientation}
+            videoQuality={videoQuality}
+            audio={audioRef.current!}
+            audioSettings={audioSettings}
+          />
+          <QuizEditor
+            quiz={quiz}
+            onChange={(q) => {
+              setQuiz(q);
+              setPlaying(false);
+              setTime(0);
+            }}
+            audio={audioSettings}
+            onAudioChange={setAudioSettings}
+            issues={issues}
+            orientation={orientation}
+          />
+        </div>
 
         <section className="space-y-4">
           <div
             ref={stageRef}
-            className="rounded-3xl bg-card p-4 shadow-[var(--shadow-soft)]"
+            className={
+              quiz.answerMode === "image"
+                ? "w-full"
+                : "rounded-3xl bg-card p-4 shadow-[var(--shadow-soft)]"
+            }
           >
             <div
               className={`mx-auto ${orientation === "landscape" ? "aspect-video w-full" : "aspect-[9/16] max-h-[70vh]"}`}

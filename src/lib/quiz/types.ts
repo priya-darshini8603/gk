@@ -4,6 +4,16 @@ export type OptionKey = "A" | "B" | "C" | "D";
 
 export const OPTION_KEYS: OptionKey[] = ["A", "B", "C", "D"];
 
+export type AnswerMode = "text" | "image";
+
+export interface ImageOption {
+  src: string;
+  label: string;
+  scale: number;
+  x: number;
+  y: number;
+}
+
 export type Category =
   | "Animals"
   | "Science"
@@ -130,6 +140,8 @@ export type Orientation = "landscape" | "portrait";
 export interface Quiz {
   question: string;
   options: Record<OptionKey, string>;
+  answerMode: AnswerMode;
+  imageOptions: Record<OptionKey, ImageOption>;
   correct: OptionKey;
   character: CharacterId;
   quizType: QuizTypeId;
@@ -155,6 +167,13 @@ export interface AudioSettings {
 export const DEFAULT_QUIZ: Quiz = {
   question: "Which planet is known as the Red Planet?",
   options: { A: "Earth", B: "Mars", C: "Jupiter", D: "Venus" },
+  answerMode: "text",
+  imageOptions: {
+    A: { src: "", label: "", scale: 1, x: 0, y: 0 },
+    B: { src: "", label: "", scale: 1, x: 0, y: 0 },
+    C: { src: "", label: "", scale: 1, x: 0, y: 0 },
+    D: { src: "", label: "", scale: 1, x: 0, y: 0 },
+  },
   correct: "B",
   character: "owl",
   quizType: "gk",

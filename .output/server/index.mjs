@@ -16,12 +16,26 @@ globalThis.__nitro_vite_envs__ = services;
 //#endregion
 //#region #nitro/virtual/public-assets-data
 var public_assets_data_default = {
+	"/assets/styles-CqargSAz.css": {
+		"type": "text/css; charset=utf-8",
+		"etag": "\"13a57-aJfkZGV69ocFOuHxvQZ8gJyu6Ek\"",
+		"mtime": "2026-12-26T13:33:27.491Z",
+		"size": 80471,
+		"path": "../public/assets/styles-CqargSAz.css"
+	},
 	"/favicon.ico": {
 		"type": "image/vnd.microsoft.icon",
 		"etag": "\"4f95-3RXc3p2mhEAs1WBwaIvE0Y0uu0Y\"",
 		"mtime": "2026-08-20T10:47:11.203Z",
 		"size": 20373,
 		"path": "../public/favicon.ico"
+	},
+	"/assets/index-iziS93Jf.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"54b30-zaJ4G9jlM6cEWSInY69mN6hEpm8\"",
+		"mtime": "2026-12-26T13:33:27.488Z",
+		"size": 346928,
+		"path": "../public/assets/index-iziS93Jf.js"
 	},
 	"/robots.txt": {
 		"type": "text/plain; charset=utf-8",
@@ -30,26 +44,19 @@ var public_assets_data_default = {
 		"size": 160,
 		"path": "../public/robots.txt"
 	},
-	"/assets/index-ZjHt9oEP.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"d9fd2-7YdgvjCamWyvQtiabxEq0fABVkk\"",
-		"mtime": "2026-09-20T15:55:27.184Z",
-		"size": 892882,
-		"path": "../public/assets/index-ZjHt9oEP.js"
-	},
-	"/assets/styles-CY6Hesvc.css": {
-		"type": "text/css; charset=utf-8",
-		"etag": "\"13243-ZBlt/zT/j5vkwTXnFfkDj0wqUyY\"",
-		"mtime": "2026-09-20T15:55:27.187Z",
-		"size": 78403,
-		"path": "../public/assets/styles-CY6Hesvc.css"
-	},
 	"/mespeak/voices/en-us.json": {
 		"type": "application/json",
 		"etag": "\"1c119-hmM5zQmvS267oqDlhJP4XJFNEHo\"",
 		"mtime": "2026-08-23T18:16:36.302Z",
 		"size": 114969,
 		"path": "../public/mespeak/voices/en-us.json"
+	},
+	"/assets/routes-DneJMyXI.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"83db7-a/xks7vqMm2az1v7l23+daMXUyU\"",
+		"mtime": "2026-12-26T13:33:27.490Z",
+		"size": 540087,
+		"path": "../public/assets/routes-DneJMyXI.js"
 	},
 	"/mespeak/mespeak_config.json": {
 		"type": "application/json",
@@ -74,6 +81,47 @@ function isPublicAssetURL(id = "") {
 	for (const base in publicAssetBases) if (id.startsWith(base)) return true;
 	return false;
 }
+//#endregion
+//#region node_modules/nitro/dist/runtime/internal/route-rules.mjs
+var headers = ((m) => function headersRouteRule(event) {
+	for (const [key, value] of Object.entries(m.options || {})) event.res.headers.set(key, value);
+});
+//#endregion
+//#region #nitro/virtual/routing
+var findRouteRules = /* @__PURE__ */ (() => {
+	const $0 = [{
+		name: "headers",
+		route: "/assets/**",
+		handler: headers,
+		options: { "cache-control": "public, max-age=31536000, immutable" }
+	}];
+	return (m, p) => {
+		let r = [];
+		if (p.charCodeAt(p.length - 1) === 47) p = p.slice(0, -1) || "/";
+		let s = p.split("/");
+		if (s.length > 1) {
+			if (s[1] === "assets") r.unshift({
+				data: $0,
+				params: { "_": s.slice(2).join("/") }
+			});
+		}
+		return r;
+	};
+})();
+var _lazy_mDtr61 = defineLazyEventHandler(() => import("./_chunks/ssr-renderer.mjs"));
+var findRoute = /* @__PURE__ */ (() => {
+	const data = {
+		route: "/**",
+		handler: _lazy_mDtr61
+	};
+	return ((_m, p) => {
+		return {
+			data,
+			params: { "_": p.slice(1) }
+		};
+	});
+})();
+[].filter(Boolean);
 //#endregion
 //#region node_modules/nitro/dist/runtime/internal/error/prod.mjs
 var errorHandler = (error, event) => {
@@ -165,6 +213,21 @@ function createH3App(config) {
 }
 //#endregion
 //#region node_modules/nitro/dist/runtime/internal/app.mjs
+var APP_ID = "default";
+function useNitroApp() {
+	let instance = useNitroApp._instance;
+	if (instance) return instance;
+	instance = useNitroApp._instance = createNitroApp();
+	globalThis.__nitro__ = globalThis.__nitro__ || {};
+	globalThis.__nitro__[APP_ID] = instance;
+	return instance;
+}
+function useNitroHooks() {
+	const nitroApp = useNitroApp();
+	const hooks = nitroApp.hooks;
+	if (hooks) return hooks;
+	return nitroApp.hooks = new HookableCore();
+}
 function getRouteRules(method, pathname) {
 	const m = findRouteRules(method, pathname);
 	if (!m?.length) return { routeRuleMiddleware: [] };
@@ -201,64 +264,6 @@ function getRouteRules(method, pathname) {
 		routeRules,
 		routeRuleMiddleware: middleware
 	};
-}
-//#endregion
-//#region node_modules/nitro/dist/runtime/internal/route-rules.mjs
-var headers = ((m) => function headersRouteRule(event) {
-	for (const [key, value] of Object.entries(m.options || {})) event.res.headers.set(key, value);
-});
-//#endregion
-//#region #nitro/virtual/routing
-var findRouteRules = /* @__PURE__ */ (() => {
-	const $0 = [{
-		name: "headers",
-		route: "/assets/**",
-		handler: headers,
-		options: { "cache-control": "public, max-age=31536000, immutable" }
-	}];
-	return (m, p) => {
-		let r = [];
-		if (p.charCodeAt(p.length - 1) === 47) p = p.slice(0, -1) || "/";
-		let s = p.split("/");
-		if (s.length > 1) {
-			if (s[1] === "assets") r.unshift({
-				data: $0,
-				params: { "_": s.slice(2).join("/") }
-			});
-		}
-		return r;
-	};
-})();
-var _lazy_mDtr61 = defineLazyEventHandler(() => import("./_chunks/ssr-renderer.mjs"));
-var findRoute = /* @__PURE__ */ (() => {
-	const data = {
-		route: "/**",
-		handler: _lazy_mDtr61
-	};
-	return ((_m, p) => {
-		return {
-			data,
-			params: { "_": p.slice(1) }
-		};
-	});
-})();
-[].filter(Boolean);
-//#endregion
-//#region node_modules/nitro/dist/runtime/internal/app.mjs
-var APP_ID = "default";
-function useNitroApp() {
-	let instance = useNitroApp._instance;
-	if (instance) return instance;
-	instance = useNitroApp._instance = createNitroApp();
-	globalThis.__nitro__ = globalThis.__nitro__ || {};
-	globalThis.__nitro__[APP_ID] = instance;
-	return instance;
-}
-function useNitroHooks() {
-	const nitroApp = useNitroApp();
-	const hooks = nitroApp.hooks;
-	if (hooks) return hooks;
-	return nitroApp.hooks = new HookableCore();
 }
 //#endregion
 //#region node_modules/nitro/dist/presets/cloudflare/runtime/_module-handler.mjs
