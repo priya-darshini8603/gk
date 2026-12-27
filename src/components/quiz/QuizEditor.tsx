@@ -237,7 +237,7 @@ export function QuizEditor({ quiz, onChange, audio, onAudioChange, issues, orien
                           alt={option.label || `Option ${key}`}
                           className="absolute inset-0 h-full w-full"
                           style={{
-                            objectFit: "cover",
+                            objectFit: "contain",
                             objectPosition: position,
                             transformOrigin: position,
                             transform: `scale(${option.scale})`,
@@ -291,13 +291,13 @@ export function QuizEditor({ quiz, onChange, audio, onAudioChange, issues, orien
                     <div className="space-y-1 px-1 text-xs text-muted-foreground">
                       {(
                         [
-                          ["Zoom", "scale", 1, 2.5, 0.05],
+                          ["Zoom", "scale", 0.5, 2.5, 0.05],
                           ["Left / right", "x", -40, 40, 1],
                           ["Up / down", "y", -40, 40, 1],
                         ] as const
                       ).map(([name, field, min, max, step]) => (
                         <label key={field} className="block">
-                          {name}
+                          {name === "Zoom" ? `Zoom (${Math.round(option.scale * 100)}%)` : name}
                           <input
                             type="range"
                             min={min}

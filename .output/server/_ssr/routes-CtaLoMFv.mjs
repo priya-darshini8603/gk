@@ -12,7 +12,7 @@ import { n as Root, t as Indicator } from "../_libs/radix-ui__react-progress.mjs
 import { t as Root$1 } from "../_libs/radix-ui__react-label.mjs";
 import { n as SwitchThumb, t as Switch$1 } from "../_libs/radix-ui__react-switch.mjs";
 import { a as MediaStreamAudioTrackSource, c as getFirstEncodableVideoCodec, i as CanvasSource, n as Mp4OutputFormat, o as BufferTarget, r as WebMOutputFormat, s as getFirstEncodableAudioCodec, t as Output } from "../_libs/mediabunny.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-B1vpAtQl.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-CtaLoMFv.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function cn(...inputs) {
@@ -2217,14 +2217,17 @@ function drawPhoto(ctx, quiz, key, box, u) {
 	ctx.fillRect(box.x, box.y, box.w, box.h);
 	const image = option.src ? getCachedImage(option.src) : null;
 	if (image && image.complete && image.naturalWidth) {
-		const scale = Math.max(box.w / image.naturalWidth, box.h / image.naturalHeight) * Math.max(1, option.scale);
+		const zoom = Math.max(.5, Math.min(2.5, option.scale || 1));
+		const scale = Math.min(box.w / image.naturalWidth, box.h / image.naturalHeight) * zoom;
 		const dw = image.naturalWidth * scale;
 		const dh = image.naturalHeight * scale;
-		const panX = Math.max(-40, Math.min(40, option.x)) / 80;
-		const panY = Math.max(-40, Math.min(40, option.y)) / 80;
 		ctx.imageSmoothingEnabled = true;
 		ctx.imageSmoothingQuality = "high";
-		ctx.drawImage(image, box.x + (box.w - dw) * (.5 - panX), box.y + (box.h - dh) * (.5 - panY), dw, dh);
+		const panX = Math.max(-40, Math.min(40, option.x)) / 80;
+		const panY = Math.max(-40, Math.min(40, option.y)) / 80;
+		const dx = dw > box.w ? (box.w - dw) * (.5 - panX) : (box.w - dw) / 2;
+		const dy = dh > box.h ? (box.h - dh) * (.5 - panY) : (box.h - dh) / 2;
+		ctx.drawImage(image, box.x + dx, box.y + dy, dw, dh);
 		return;
 	}
 	ctx.fillStyle = "#8a7fb5";
@@ -2773,7 +2776,7 @@ function QuizEditor({ quiz, onChange, audio, onAudioChange, issues, orientation 
 													alt: option.label || `Option ${key}`,
 													className: "absolute inset-0 h-full w-full",
 													style: {
-														objectFit: "cover",
+														objectFit: "contain",
 														objectPosition: position,
 														transformOrigin: position,
 														transform: `scale(${option.scale})`
@@ -2827,7 +2830,7 @@ function QuizEditor({ quiz, onChange, audio, onAudioChange, issues, orientation 
 											[
 												"Zoom",
 												"scale",
-												1,
+												.5,
 												2.5,
 												.05
 											],
@@ -2847,7 +2850,7 @@ function QuizEditor({ quiz, onChange, audio, onAudioChange, issues, orientation 
 											]
 										].map(([name, field, min, max, step]) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
 											className: "block",
-											children: [name, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											children: [name === "Zoom" ? `Zoom (${Math.round(option.scale * 100)}%)` : name, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 												type: "range",
 												min,
 												max,

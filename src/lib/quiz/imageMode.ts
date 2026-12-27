@@ -337,16 +337,20 @@ function drawPhoto(ctx: CanvasRenderingContext2D, quiz: Quiz, key: OptionKey, bo
 
   const image = option.src ? getCachedImage(option.src) : null;
   if (image && image.complete && image.naturalWidth) {
-    // "Cover" fit. x / y (-40..40) pan across the cropped area, so the photo
-    // never leaves an empty strip and looks identical at every resolution.
-    const scale = Math.max(box.w / image.naturalWidth, box.h / image.naturalHeight) * Math.max(1, option.scale);
+    // Start at 100% of the image's contained ("original") size, then allow
+    // both zooming out and zooming in. Pan is only applied when zooming has
+    // actually created overflow.
+    const zoom = Math.max(0.5, Math.min(2.5, option.scale || 1));
+    const scale = Math.min(box.w / image.naturalWidth, box.h / image.naturalHeight) * zoom;
     const dw = image.naturalWidth * scale;
     const dh = image.naturalHeight * scale;
-    const panX = Math.max(-40, Math.min(40, option.x)) / 80;
-    const panY = Math.max(-40, Math.min(40, option.y)) / 80;
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(image, box.x + (box.w - dw) * (0.5 - panX), box.y + (box.h - dh) * (0.5 - panY), dw, dh);
+    const panX = Math.max(-40, Math.min(40, option.x)) / 80;
+    const panY = Math.max(-40, Math.min(40, option.y)) / 80;
+    const dx = dw > box.w ? (box.w - dw) * (0.5 - panX) : (box.w - dw) / 2;
+    const dy = dh > box.h ? (box.h - dh) * (0.5 - panY) : (box.h - dh) / 2;
+    ctx.drawImage(image, box.x + dx, box.y + dy, dw, dh);
     return;
   }
 

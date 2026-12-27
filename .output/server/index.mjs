@@ -16,19 +16,19 @@ globalThis.__nitro_vite_envs__ = services;
 //#endregion
 //#region #nitro/virtual/public-assets-data
 var public_assets_data_default = {
+	"/assets/index-DWxQG3Jz.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"557c6-zSkwa13/YqhEN07EGnnBSDOWJDo\"",
+		"mtime": "2026-12-27T10:49:07.449Z",
+		"size": 350150,
+		"path": "../public/assets/index-DWxQG3Jz.js"
+	},
 	"/favicon.ico": {
 		"type": "image/vnd.microsoft.icon",
 		"etag": "\"4f95-3RXc3p2mhEAs1WBwaIvE0Y0uu0Y\"",
 		"mtime": "2026-08-20T10:47:11.203Z",
 		"size": 20373,
 		"path": "../public/favicon.ico"
-	},
-	"/assets/styles-CqargSAz.css": {
-		"type": "text/css; charset=utf-8",
-		"etag": "\"13a57-aJfkZGV69ocFOuHxvQZ8gJyu6Ek\"",
-		"mtime": "2026-12-26T14:41:17.286Z",
-		"size": 80471,
-		"path": "../public/assets/styles-CqargSAz.css"
 	},
 	"/robots.txt": {
 		"type": "text/plain; charset=utf-8",
@@ -37,12 +37,12 @@ var public_assets_data_default = {
 		"size": 160,
 		"path": "../public/robots.txt"
 	},
-	"/assets/index-OLpG_T1j.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"557c6-NwJXW4MSw0CPTxQIcxDrbnjYVkk\"",
-		"mtime": "2026-12-26T14:41:17.282Z",
-		"size": 350150,
-		"path": "../public/assets/index-OLpG_T1j.js"
+	"/assets/styles-CqargSAz.css": {
+		"type": "text/css; charset=utf-8",
+		"etag": "\"13a57-aJfkZGV69ocFOuHxvQZ8gJyu6Ek\"",
+		"mtime": "2026-12-27T10:49:07.452Z",
+		"size": 80471,
+		"path": "../public/assets/styles-CqargSAz.css"
 	},
 	"/mespeak/voices/en-us.json": {
 		"type": "application/json",
@@ -51,12 +51,12 @@ var public_assets_data_default = {
 		"size": 114969,
 		"path": "../public/mespeak/voices/en-us.json"
 	},
-	"/assets/routes-D7fQS7nQ.js": {
+	"/assets/routes-DVq8L9-h.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"843bb-k1+84eyik5mZQudjmf2pF9ild5s\"",
-		"mtime": "2026-12-26T14:41:17.283Z",
-		"size": 541627,
-		"path": "../public/assets/routes-D7fQS7nQ.js"
+		"etag": "\"84430-ePUspX2w0oUeDYu6yPEc85qN7w0\"",
+		"mtime": "2026-12-27T10:49:07.450Z",
+		"size": 541744,
+		"path": "../public/assets/routes-DVq8L9-h.js"
 	},
 	"/mespeak/mespeak_config.json": {
 		"type": "application/json",
