@@ -12,7 +12,7 @@ import { n as Root, t as Indicator } from "../_libs/radix-ui__react-progress.mjs
 import { t as Root$1 } from "../_libs/radix-ui__react-label.mjs";
 import { n as SwitchThumb, t as Switch$1 } from "../_libs/radix-ui__react-switch.mjs";
 import { a as MediaStreamAudioTrackSource, c as getFirstEncodableVideoCodec, i as CanvasSource, n as Mp4OutputFormat, o as BufferTarget, r as WebMOutputFormat, s as getFirstEncodableAudioCodec, t as Output } from "../_libs/mediabunny.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-RLBzOPmK.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-k5WULh7O.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function cn(...inputs) {
@@ -187,7 +187,7 @@ SelectSeparator.displayName = SelectSeparator$1.displayName;
 * live preview and in the 1080p video export. All motion is a pure function of
 * `t`, so exports are deterministic.
 */
-var TAU$4 = Math.PI * 2;
+var TAU$5 = Math.PI * 2;
 /** Stable pseudo-random number in [0, 1) for a given index. */
 function rand(i) {
 	const v = Math.sin(i * 127.1 + 311.7) * 43758.5453;
@@ -218,7 +218,7 @@ function orb(ctx, x, y, r, color) {
 function ellipse(ctx, x, y, rx, ry, fill, rot = 0) {
 	ctx.fillStyle = fill;
 	ctx.beginPath();
-	ctx.ellipse(x, y, rx, ry, rot, 0, TAU$4);
+	ctx.ellipse(x, y, rx, ry, rot, 0, TAU$5);
 	ctx.fill();
 }
 function poly(ctx, pts, fill) {
@@ -272,7 +272,7 @@ function star(ctx, x, y, r, color) {
 	ctx.beginPath();
 	for (let i = 0; i < 10; i++) {
 		const rad = i % 2 === 0 ? r : r * .45;
-		const a = i / 10 * TAU$4 - Math.PI / 2;
+		const a = i / 10 * TAU$5 - Math.PI / 2;
 		ctx.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad);
 	}
 	ctx.closePath();
@@ -326,7 +326,7 @@ function puff(ctx, cx, cy, s, fill) {
 		const x = cx + dx * s;
 		const y = cy + dy * s;
 		ctx.moveTo(x + r * s, y);
-		ctx.arc(x, y, r * s, 0, TAU$4);
+		ctx.arc(x, y, r * s, 0, TAU$5);
 	});
 	ctx.fillStyle = fill;
 	ctx.fill();
@@ -379,7 +379,7 @@ function flower(ctx, x, y, s, color, sway) {
 	ctx.stroke();
 	ellipse(ctx, s * .28, -s * .45, s * .3, s * .12, "#4cbb7d", -.6);
 	for (let i = 0; i < 6; i++) {
-		const a = i / 6 * TAU$4;
+		const a = i / 6 * TAU$5;
 		const px = Math.cos(a) * s * .38;
 		const py = -s * 1.1 + Math.sin(a) * s * .38;
 		ellipse(ctx, px, py, s * .34, s * .24, orb(ctx, px, py, s * .34, color), a);
@@ -578,7 +578,7 @@ function rainbowArc(ctx, w, h, alpha = .75) {
 		ctx.strokeStyle = c;
 		ctx.lineWidth = width;
 		ctx.beginPath();
-		ctx.arc(w * .5, h * .92, r, Math.PI, TAU$4);
+		ctx.arc(w * .5, h * .92, r, Math.PI, TAU$5);
 		ctx.stroke();
 	};
 	ctx.save();
@@ -610,7 +610,7 @@ function planet(ctx, x, y, r, c1, c2, ring = false) {
 		ctx.restore();
 	};
 	glow(ctx, x, y, r * 1.8, "rgba(180,160,255,0.3)");
-	if (ring) halfRing(Math.PI, TAU$4);
+	if (ring) halfRing(Math.PI, TAU$5);
 	const g = ctx.createRadialGradient(x - r * .4, y - r * .4, r * .05, x, y, r);
 	g.addColorStop(0, c1);
 	g.addColorStop(.75, c2);
@@ -618,7 +618,7 @@ function planet(ctx, x, y, r, c1, c2, ring = false) {
 	ellipse(ctx, x, y, r, r, g);
 	ctx.save();
 	ctx.beginPath();
-	ctx.arc(x, y, r, 0, TAU$4);
+	ctx.arc(x, y, r, 0, TAU$5);
 	ctx.clip();
 	for (let i = -1; i <= 1; i++) ellipse(ctx, x, y + i * r * .42, r * 1.2, r * .09, "rgba(255,255,255,0.14)", -.25);
 	ctx.restore();
@@ -1140,7 +1140,7 @@ var SCENES = [
 				ctx.strokeStyle = "#6b93ff";
 				ctx.lineWidth = h * .005;
 				ctx.beginPath();
-				ctx.ellipse(0, 0, h * .09, h * .032, 0, 0, TAU$4);
+				ctx.ellipse(0, 0, h * .09, h * .032, 0, 0, TAU$5);
 				ctx.stroke();
 				const a = t * 2 + i * 2;
 				ellipse(ctx, Math.cos(a) * h * .09, Math.sin(a) * h * .032, h * .009, h * .009, "#ffb020");
@@ -1264,7 +1264,7 @@ var SCENES = [
 				ctx.quadraticCurveTo(s * .1, -s * .5, 0, -s);
 				ctx.stroke();
 				for (let k = 0; k < 7; k++) {
-					const a = k / 7 * TAU$4;
+					const a = k / 7 * TAU$5;
 					const ex = Math.cos(a) * s * .46;
 					const ey = -s + Math.sin(a) * s * .16 + s * .06;
 					ctx.fillStyle = k % 2 ? "#3fb872" : "#2f8f55";
@@ -1387,9 +1387,9 @@ var SCENES = [
 			ctx.strokeStyle = "#ffffff";
 			ctx.lineWidth = h * .006;
 			ctx.beginPath();
-			ctx.arc(fx, fy, fr, 0, TAU$4);
+			ctx.arc(fx, fy, fr, 0, TAU$5);
 			for (let i = 0; i < 10; i++) {
-				const a = i / 10 * TAU$4 + t * .2;
+				const a = i / 10 * TAU$5 + t * .2;
 				ctx.moveTo(fx, fy);
 				ctx.lineTo(fx + Math.cos(a) * fr, fy + Math.sin(a) * fr);
 			}
@@ -1398,7 +1398,7 @@ var SCENES = [
 			ctx.lineTo(fx + fr * .5, h * .8);
 			ctx.stroke();
 			for (let i = 0; i < 10; i++) {
-				const a = i / 10 * TAU$4 + t * .2;
+				const a = i / 10 * TAU$5 + t * .2;
 				ellipse(ctx, fx + Math.cos(a) * fr, fy + Math.sin(a) * fr, h * .018, h * .018, ["#ffd166", "#4dd4ac"][i % 2]);
 			}
 			ctx.restore();
@@ -1938,8 +1938,8 @@ function fitTextCached(ctx, text, maxW, maxH, startSize, weight = "800", family 
 	fitTextCache.set(key, result);
 	return result;
 }
-var TAU$3 = Math.PI * 2;
-var FONT = "'Baloo 2', 'Nunito', system-ui, sans-serif";
+var TAU$4 = Math.PI * 2;
+var FONT$1 = "'Baloo 2', 'Nunito', system-ui, sans-serif";
 var INK = "#1d1147";
 var GOLD = "#ffc93c";
 var GREEN = "#1fd47e";
@@ -1950,7 +1950,7 @@ var BADGE_COLORS = [
 	"#f59e0b",
 	"#4f7cf7"
 ];
-var clamp01$2 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
+var clamp01$3 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
 /** White frame around each photo, in design pixels. */
 var FRAME = 10;
 var DESIGN = {
@@ -2111,10 +2111,10 @@ function drawBackdrop(ctx, w, h, u, t) {
 	const reach = Math.hypot(w, h);
 	ctx.fillStyle = "rgba(255,255,255,0.035)";
 	for (let i = 0; i < 16; i++) {
-		const a = i / 16 * TAU$3 + t * .04;
+		const a = i / 16 * TAU$4 + t * .04;
 		ctx.beginPath();
 		ctx.moveTo(cx, cy);
-		ctx.arc(cx, cy, reach, a, a + TAU$3 / 34);
+		ctx.arc(cx, cy, reach, a, a + TAU$4 / 34);
 		ctx.closePath();
 		ctx.fill();
 	}
@@ -2129,7 +2129,7 @@ function drawBackdrop(ctx, w, h, u, t) {
 		ctx.globalAlpha = .08 + i % 4 * .035;
 		ctx.fillStyle = i % 3 === 0 ? GOLD : "#ffffff";
 		ctx.beginPath();
-		ctx.arc(x, y, (3 + i % 4 * 2) * u, 0, TAU$3);
+		ctx.arc(x, y, (3 + i % 4 * 2) * u, 0, TAU$4);
 		ctx.fill();
 	}
 	ctx.restore();
@@ -2137,7 +2137,7 @@ function drawBackdrop(ctx, w, h, u, t) {
 var headingFor = (quiz) => QUIZ_TYPES.find((q) => q.id === quiz.quizType)?.heading ?? "GK QUIZ";
 /** Big title shown while the host walks in and greets, before the question. */
 function drawTitle(ctx, quiz, s, l) {
-	const alpha = clamp01$2(s.boardIn) * (1 - clamp01$2(s.questionIn * 2));
+	const alpha = clamp01$3(s.boardIn) * (1 - clamp01$3(s.questionIn * 2));
 	if (alpha <= 0) return;
 	const u = l.u;
 	const cx = l.portrait ? 540 * u : 736 * u;
@@ -2146,7 +2146,7 @@ function drawTitle(ctx, quiz, s, l) {
 	ctx.save();
 	ctx.globalAlpha = alpha;
 	ctx.translate(cx, cy);
-	const pop = .9 + .1 * clamp01$2(s.boardIn);
+	const pop = .9 + .1 * clamp01$3(s.boardIn);
 	ctx.scale(pop, pop);
 	const { size, lines } = fitTextCached(ctx, headingFor(quiz), maxW, 420 * u, 190 * u);
 	ctx.textAlign = "center";
@@ -2170,7 +2170,7 @@ function drawTitle(ctx, quiz, s, l) {
 }
 function drawPill(ctx, text, x, cy, u, align, fill, color, maxW) {
 	const h = 64 * u;
-	ctx.font = `800 ${36 * u}px ${FONT}`;
+	ctx.font = `800 ${36 * u}px ${FONT$1}`;
 	const textW = Math.min(ctx.measureText(text).width, maxW - 60 * u);
 	const w = textW + 60 * u;
 	const left = align === "center" ? x - w / 2 : x - w;
@@ -2188,12 +2188,12 @@ function drawPill(ctx, text, x, cy, u, align, fill, color, maxW) {
 	ctx.fillText(text, left + w / 2, cy + 2 * u, textW);
 }
 function drawQuestion(ctx, quiz, s, l) {
-	const p = clamp01$2(s.questionIn);
+	const p = clamp01$3(s.questionIn);
 	if (p <= 0) return;
 	const u = l.u;
 	const q = l.question;
 	const explaining = s.beat?.kind === "explanation";
-	const swap = explaining && s.beat ? clamp01$2((s.t - s.beat.start) / .35) : 1;
+	const swap = explaining && s.beat ? clamp01$3((s.t - s.beat.start) / .35) : 1;
 	ctx.save();
 	ctx.globalAlpha = p;
 	ctx.translate(0, (1 - p) * -70 * u);
@@ -2216,7 +2216,7 @@ function drawQuestion(ctx, quiz, s, l) {
 	ctx.restore();
 	const half = q.w / 2 - 60 * u;
 	const headingText = explaining ? "Did you know?" : headingFor(quiz);
-	ctx.font = `800 ${36 * u}px ${FONT}`;
+	ctx.font = `800 ${36 * u}px ${FONT$1}`;
 	const headingW = Math.min(ctx.measureText(headingText).width, half - 60 * u) + 60 * u;
 	drawPill(ctx, headingText, q.x + 44 * u + headingW / 2, q.y, u, "center", explaining ? ["#5cf0ac", "#1fd47e"] : ["#ffe27a", "#ffab1f"], INK, half);
 	ctx.restore();
@@ -2241,7 +2241,7 @@ function drawPhoto(ctx, quiz, key, box, u) {
 		return;
 	}
 	ctx.fillStyle = "#8a7fb5";
-	ctx.font = `800 ${46 * u}px ${FONT}`;
+	ctx.font = `800 ${46 * u}px ${FONT$1}`;
 	ctx.textAlign = "center";
 	ctx.textBaseline = "middle";
 	ctx.fillText(`Image ${key}`, box.x + box.w / 2, box.y + box.h / 2);
@@ -2250,7 +2250,7 @@ function drawCheck(ctx, x, y, r) {
 	setShadow(ctx, "rgba(0,40,20,0.45)", r * .4, r * .12);
 	ctx.fillStyle = linear(ctx, x, y - r, x, y + r, ["#4cf0a3", "#0fae60"]);
 	ctx.beginPath();
-	ctx.arc(x, y, r, 0, TAU$3);
+	ctx.arc(x, y, r, 0, TAU$4);
 	ctx.fill();
 	clearShadow(ctx);
 	ctx.strokeStyle = "#ffffff";
@@ -2267,20 +2267,20 @@ function drawCheck(ctx, x, y, r) {
 }
 function drawCard(ctx, quiz, s, l, index) {
 	const key = OPTION_KEYS[index];
-	const p = clamp01$2(s.optionsIn[index]);
+	const p = clamp01$3(s.optionsIn[index]);
 	if (p <= 0) return;
 	const u = l.u;
 	const card = l.cards[index];
 	const isCorrect = key === quiz.correct;
-	const reveal = clamp01$2(s.reveal);
+	const reveal = clamp01$3(s.reveal);
 	const win = isCorrect ? reveal : 0;
 	const lose = isCorrect ? 0 : reveal;
-	const reading = s.beat?.kind === "read-option" && s.beat.option === key ? clamp01$2((s.t - s.beat.start) / .25) : 0;
+	const reading = s.beat?.kind === "read-option" && s.beat.option === key ? clamp01$3((s.t - s.beat.start) / .25) : 0;
 	const color = BADGE_COLORS[index];
 	const radius = 38 * u;
 	const scale = .82 + .18 * p + Math.sin(p * Math.PI) * .06 + reading * .035 + win * (.035 + Math.sin(s.t * 6) * .006) - lose * .025;
 	ctx.save();
-	ctx.globalAlpha = clamp01$2(p * 1.5);
+	ctx.globalAlpha = clamp01$3(p * 1.5);
 	ctx.translate(card.x + card.w / 2, card.y + card.h / 2 + (1 - p) * 80 * u);
 	ctx.scale(scale, scale);
 	ctx.translate(-(card.x + card.w / 2), -(card.y + card.h / 2));
@@ -2351,14 +2351,14 @@ function drawCard(ctx, quiz, s, l, index) {
 	setShadow(ctx, "rgba(8,2,35,0.45)", 14 * u, 5 * u);
 	ctx.fillStyle = color;
 	ctx.beginPath();
-	ctx.arc(bx, by, br, 0, TAU$3);
+	ctx.arc(bx, by, br, 0, TAU$4);
 	ctx.fill();
 	clearShadow(ctx);
 	ctx.strokeStyle = "#ffffff";
 	ctx.lineWidth = 6 * u;
 	ctx.stroke();
 	ctx.fillStyle = "#ffffff";
-	ctx.font = `800 ${48 * u}px ${FONT}`;
+	ctx.font = `800 ${48 * u}px ${FONT$1}`;
 	ctx.textAlign = "center";
 	ctx.textBaseline = "middle";
 	ctx.fillText(key, bx, by + 3 * u);
@@ -2383,44 +2383,44 @@ function drawImageStatus(ctx, quiz, s, w, h) {
 	ctx.textAlign = "center";
 	ctx.textBaseline = "middle";
 	if (s.countdown != null && s.countdown > 0 && s.beat?.kind === "countdown") {
-		const left = 1 - clamp01$2((s.t - s.beat.start) / s.beat.dur);
+		const left = 1 - clamp01$3((s.t - s.beat.start) / s.beat.dur);
 		const color = left > .4 ? GOLD : left > .2 ? "#ff8a2a" : CORAL;
 		setShadow(ctx, "rgba(8,2,35,0.55)", 30 * u, 12 * u);
 		ctx.fillStyle = "#1d1147";
 		ctx.beginPath();
-		ctx.arc(0, 0, r, 0, TAU$3);
+		ctx.arc(0, 0, r, 0, TAU$4);
 		ctx.fill();
 		clearShadow(ctx);
 		ctx.lineWidth = r * .15;
 		ctx.lineCap = "round";
 		ctx.strokeStyle = "rgba(255,255,255,0.16)";
 		ctx.beginPath();
-		ctx.arc(0, 0, r * .82, 0, TAU$3);
+		ctx.arc(0, 0, r * .82, 0, TAU$4);
 		ctx.stroke();
 		ctx.strokeStyle = color;
 		ctx.beginPath();
-		ctx.arc(0, 0, r * .82, -Math.PI / 2, -Math.PI / 2 + TAU$3 * left);
+		ctx.arc(0, 0, r * .82, -Math.PI / 2, -Math.PI / 2 + TAU$4 * left);
 		ctx.stroke();
 		const beat = 1.22 - Math.min(1, s.countdownPulse * 3) * .22;
 		ctx.scale(beat, beat);
 		ctx.fillStyle = "#ffffff";
-		ctx.font = `800 ${r * .98}px ${FONT}`;
+		ctx.font = `800 ${r * .98}px ${FONT$1}`;
 		ctx.fillText(String(s.countdown), 0, r * .07);
 	} else if (s.reveal > 0) {
-		const p = clamp01$2(s.reveal);
+		const p = clamp01$3(s.reveal);
 		const pop = p + Math.sin(p * Math.PI) * .18;
 		ctx.scale(pop, pop);
 		setShadow(ctx, "rgba(31,212,126,0.8)", 45 * u);
 		ctx.fillStyle = linear(ctx, 0, -r, 0, r, ["#4cf0a3", "#0c9c56"]);
 		ctx.beginPath();
-		ctx.arc(0, 0, r, 0, TAU$3);
+		ctx.arc(0, 0, r, 0, TAU$4);
 		ctx.fill();
 		clearShadow(ctx);
 		ctx.strokeStyle = "#ffffff";
 		ctx.lineWidth = 10 * u;
 		ctx.stroke();
 		ctx.fillStyle = "#ffffff";
-		ctx.font = `800 ${r * 1.15}px ${FONT}`;
+		ctx.font = `800 ${r * 1.15}px ${FONT$1}`;
 		ctx.fillText(quiz.correct, 0, r * .08);
 	}
 	ctx.restore();
@@ -3083,7 +3083,7 @@ function QuizEditor({ quiz, onChange, audio, onAudioChange, issues, orientation 
 		]
 	});
 }
-var TAU$2 = Math.PI * 2;
+var TAU$3 = Math.PI * 2;
 function poseToLook(s, t) {
 	const idleB = Math.sin(t * 3.1) * .5 + .5;
 	const blink = Math.sin(t * 1.7) > .985 || Math.sin(t * 2.9 + 1.3) > .99 ? .1 : 1;
@@ -3258,7 +3258,7 @@ function vertical(ctx, y0, y1, top, bottom) {
 }
 function oval$1(ctx, x, y, rx, ry, angle = 0) {
 	ctx.beginPath();
-	ctx.ellipse(x, y, rx, ry, angle, 0, TAU$2);
+	ctx.ellipse(x, y, rx, ry, angle, 0, TAU$3);
 }
 /** Round head flowing into a plump body. */
 function bodyPath(ctx) {
@@ -3746,7 +3746,7 @@ function drawOwl(ctx, x, y, size, look) {
 }
 /** Set `accessories` to false for the plain characters. */
 var CHARACTER_STYLE = { accessories: true };
-var TAU$1 = Math.PI * 2;
+var TAU$2 = Math.PI * 2;
 /** Draw any built-in character at (x, y) = feet position, `size` = body height. */
 function drawCharacter(ctx, id, x, y, size, look) {
 	ctx.save();
@@ -3790,12 +3790,12 @@ function shade$1(hex, amt) {
 function oval(ctx, cx, cy, rx, ry, fill, rot = 0) {
 	ctx.fillStyle = fill;
 	ctx.beginPath();
-	ctx.ellipse(cx, cy, rx, ry, rot, 0, TAU$1);
+	ctx.ellipse(cx, cy, rx, ry, rot, 0, TAU$2);
 	ctx.fill();
 }
 var ovalPath = (ctx, cx, cy, rx, ry, rot = 0) => () => {
 	ctx.beginPath();
-	ctx.ellipse(cx, cy, rx, ry, rot, 0, TAU$1);
+	ctx.ellipse(cx, cy, rx, ry, rot, 0, TAU$2);
 };
 /** The signature 3D material: key light, core shadow, back rim light, soft outline. */
 function volume(ctx, path, cx, cy, r, color, depth = .3) {
@@ -4378,7 +4378,7 @@ function drawBunny(ctx, x, y, size, look) {
 		const fx = headR * .66;
 		const fy = headCY - headR * .66;
 		for (let i = 0; i < 5; i++) {
-			const a = i / 5 * TAU$1;
+			const a = i / 5 * TAU$2;
 			ball(ctx, fx + Math.cos(a) * headR * .13, fy + Math.sin(a) * headR * .13, headR * .12, headR * .085, "#ff8fb1", .2, a);
 		}
 		ball(ctx, fx, fy, headR * .09, headR * .09, "#ffc83d");
@@ -4709,7 +4709,7 @@ function drawBulb(ctx, x, y, size, look) {
 		ctx.save();
 		ctx.globalAlpha = look.mouthOpen > .4 ? .95 : .4 + pulse * .4;
 		for (let i = 0; i < 8; i++) {
-			const ang = i / 8 * TAU$1 + look.spin * 2;
+			const ang = i / 8 * TAU$2 + look.spin * 2;
 			const r1 = w * .72;
 			const r2 = w * (i % 2 ? .84 : .93);
 			const oy = cy - h * .1;
@@ -4727,6 +4727,180 @@ function drawBulb(ctx, x, y, size, look) {
 	drawBrows(ctx, -eyeDX, eyeDX, eyeY - discR * 1.02, discR, look, "#c4861f");
 	drawMouth(ctx, 0, eyeY + discR * 1.08, size * .05, look, "#a8561a");
 	sweatDrop(ctx, w * .58, cy - h * .3, size, look.sweat);
+}
+var TAU$1 = Math.PI * 2;
+var TEXT = "GOOD JOB! BRILLIANT KIDS";
+var FONT = "'Baloo 2', 'Nunito', system-ui, sans-serif";
+var LETTER_COLORS = [
+	"#ff3b30",
+	"#ff9500",
+	"#ffcc00",
+	"#34c759",
+	"#00c7be",
+	"#007aff",
+	"#5856d6",
+	"#af52de",
+	"#ff2d55",
+	"#64d2ff",
+	"#30d158",
+	"#bf5af2",
+	"#ffd60a",
+	"#ff453a",
+	"#32ade6",
+	"#0a84ff",
+	"#ac8e68",
+	"#ff6482",
+	"#63e6be",
+	"#da77f2"
+];
+var clamp01$2 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
+var easeOut$1 = (v) => 1 - Math.pow(1 - clamp01$2(v), 3);
+var easeOutBack = (v) => {
+	const x = clamp01$2(v) - 1;
+	return 1 + 2.9 * x * x * x + 1.9 * x * x;
+};
+function drawRays(ctx, r, local) {
+	ctx.save();
+	ctx.globalAlpha = .55 * easeOut$1(local / .6);
+	ctx.rotate(local * .25);
+	const g = ctx.createRadialGradient(0, 0, r * .1, 0, 0, r);
+	g.addColorStop(0, "rgba(255,244,190,0.95)");
+	g.addColorStop(1, "rgba(255,210,90,0)");
+	ctx.fillStyle = g;
+	ctx.beginPath();
+	for (let i = 0; i < 14; i++) {
+		const a = i / 14 * TAU$1;
+		ctx.moveTo(0, 0);
+		ctx.arc(0, 0, r, a, a + TAU$1 / 32);
+		ctx.closePath();
+	}
+	ctx.fill();
+	ctx.restore();
+}
+function drawSparkle(ctx, x, y, r) {
+	if (r <= 0) return;
+	ctx.beginPath();
+	ctx.moveTo(x, y - r);
+	ctx.quadraticCurveTo(x, y, x + r, y);
+	ctx.quadraticCurveTo(x, y, x, y + r);
+	ctx.quadraticCurveTo(x, y, x - r, y);
+	ctx.quadraticCurveTo(x, y, x, y - r);
+	ctx.fill();
+}
+function drawOutroTitle(ctx, local, w, h) {
+	const portrait = h > w;
+	const cx = w * .5;
+	const cy = h * (portrait ? .2 : .19);
+	ctx.save();
+	ctx.translate(cx, cy);
+	ctx.textAlign = "center";
+	ctx.textBaseline = "middle";
+	ctx.lineJoin = "round";
+	let size = Math.min(w * (portrait ? .17 : .11), h * .2);
+	ctx.font = `800 ${size}px ${FONT}`;
+	const gap = size * .03;
+	const measured = ctx.measureText(TEXT).width + gap * 23;
+	size *= Math.min(1, w * .86 / measured);
+	ctx.font = `800 ${size}px ${FONT}`;
+	const widths = [...TEXT].map((ch) => ctx.measureText(ch).width + size * .03);
+	const total = widths.reduce((a, b) => a + b, 0);
+	drawRays(ctx, total * .72, local);
+	const sweep = -total * .75 + (local - .9) % 1.6 / .7 * total * 1.5;
+	let cursor = -total / 2;
+	let letterColorIndex = 0;
+	const letters = [...TEXT].map((ch, i) => {
+		const x = cursor + widths[i] / 2;
+		cursor += widths[i];
+		const p = clamp01$2((local - i * .22) / .55);
+		const wave = local > 1 ? Math.sin((local - 1) * 5 - i * .6) * size * .035 : 0;
+		const arch = Math.pow(x / (total / 2), 2) * size * .16;
+		return {
+			i,
+			colorIndex: ch === " " ? -1 : letterColorIndex++,
+			ch,
+			x,
+			p,
+			y: arch + wave - (1 - easeOutBack(p)) * size * 1.3,
+			tilt: x / total * .16 + (1 - p) * (i % 2 ? .4 : -.4),
+			scale: .3 + .7 * easeOutBack(p)
+		};
+	});
+	const each = (paint) => {
+		for (const l of letters) {
+			if (l.p <= 0 || l.ch === " ") continue;
+			ctx.save();
+			ctx.globalAlpha = clamp01$2(l.p * 3);
+			ctx.translate(l.x, l.y);
+			ctx.rotate(l.tilt);
+			ctx.scale(l.scale, l.scale);
+			paint(l);
+			ctx.restore();
+		}
+	};
+	each(({ ch }) => {
+		ctx.strokeStyle = "#3a1466";
+		ctx.lineWidth = size * .26;
+		ctx.shadowColor = "rgba(25,5,55,0.45)";
+		ctx.shadowBlur = size * .18;
+		ctx.shadowOffsetY = size * .1;
+		ctx.strokeText(ch, 0, size * .1);
+		ctx.shadowColor = "transparent";
+		for (let d = 8; d >= 0; d--) ctx.strokeText(ch, 0, d / 8 * size * .1);
+	});
+	each(({ ch }) => {
+		ctx.strokeStyle = "#ffffff";
+		ctx.lineWidth = size * .15;
+		ctx.strokeText(ch, 0, 0);
+	});
+	each(({ ch, x, colorIndex }) => {
+		ctx.strokeStyle = "#b85c00";
+		ctx.lineWidth = size * .055;
+		ctx.strokeText(ch, 0, 0);
+		ctx.fillStyle = LETTER_COLORS[colorIndex];
+		ctx.fillText(ch, 0, 0);
+		if (local > .9) {
+			const s = sweep - x;
+			const shine = ctx.createLinearGradient(s - size * .35, -size * .2, s + size * .35, size * .2);
+			shine.addColorStop(0, "rgba(255,255,255,0)");
+			shine.addColorStop(.5, "rgba(255,255,255,0.9)");
+			shine.addColorStop(1, "rgba(255,255,255,0)");
+			ctx.fillStyle = shine;
+			ctx.fillText(ch, 0, 0);
+		}
+	});
+	const burst = clamp01$2((local - .6) / .9);
+	if (burst > 0 && burst < 1) {
+		ctx.globalAlpha = 1 - burst;
+		for (let i = 0; i < 24; i++) {
+			const a = i / 24 * TAU$1;
+			const d = easeOut$1(burst) * (i % 2 ? .75 : .6) * total;
+			ctx.fillStyle = [
+				"#ffd83d",
+				"#ff6fb5",
+				"#4dd4ac",
+				"#ffffff"
+			][i % 4];
+			drawSparkle(ctx, Math.cos(a) * d, Math.sin(a) * d * .45, size * .14);
+		}
+		ctx.globalAlpha = 1;
+	}
+	if (local > .8) {
+		ctx.fillStyle = "#ffffff";
+		ctx.shadowColor = "#ffe066";
+		ctx.shadowBlur = size * .2;
+		[
+			[-.53, -.5],
+			[-.3, .7],
+			[-.08, -.75],
+			[.2, .72],
+			[.38, -.62],
+			[.54, .3]
+		].forEach(([sx, sy], i) => {
+			const tw = Math.max(0, Math.sin(local * 4 + i * 1.9));
+			drawSparkle(ctx, sx * total, sy * size, tw * size * .17);
+		});
+	}
+	ctx.restore();
 }
 var TAU = Math.PI * 2;
 var clamp01$1 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
@@ -5145,23 +5319,7 @@ function drawFrame(ctx, quiz, s, w, h, runKey = 0) {
 	else if (!isOutro) drawBoard(ctx, quiz, s, l, t, scene.dark);
 	const sway = image && s.beat?.kind !== "enter" ? w * (l.portrait ? .08 : .03) : w * (l.portrait ? .22 : .12);
 	const charX = isOutro ? w * .5 : host.x + s.owlX * sway;
-	if (isOutro) {
-		const outroProgress = clamp01$1((t - (s.beat?.start ?? 0)) / (s.beat?.dur ?? 1));
-		const pop = 1 - Math.pow(1 - outroProgress, 3);
-		ctx.save();
-		ctx.translate(w * .5, h * (l.portrait ? .18 : .16));
-		ctx.scale(pop, pop);
-		ctx.textAlign = "center";
-		ctx.textBaseline = "middle";
-		ctx.font = `900 ${Math.round(w * (l.portrait ? .09 : .075))}px Nunito, Arial`;
-		ctx.lineJoin = "round";
-		ctx.lineWidth = Math.max(8, w * .012);
-		ctx.strokeStyle = "rgba(47,35,86,.28)";
-		ctx.strokeText("GOOD JOB!", 0, 0);
-		ctx.fillStyle = "#fff";
-		ctx.fillText("GOOD JOB!", 0, 0);
-		ctx.restore();
-	}
+	if (isOutro) drawOutroTitle(ctx, t - (s.beat?.start ?? 0), w, h);
 	ctx.save();
 	ctx.globalAlpha = clamp01$1(s.owlEnter * 1.4);
 	const rim = ctx.createRadialGradient(charX, host.y - host.size * .45, host.size * .1, charX, host.y - host.size * .45, host.size * .85);
@@ -5177,9 +5335,11 @@ function drawFrame(ctx, quiz, s, w, h, runKey = 0) {
 	drawCharacterLit(ctx, quiz.character, charX, host.y, host.size, poseToLook(s, t), scene.light.tint, scene.light.tintAlpha, w, h);
 	ctx.restore();
 	if (s.pose === "think" || s.reaction === "thinking") drawThoughtBubble(ctx, charX - host.size * .42, host.y - host.size * 1.05, host.size * .11, t);
-	if (image) drawImageStatus(ctx, quiz, s, w, h);
-	else drawCountdown(ctx, s, w, h, l);
-	drawCelebration(ctx, s, w, h, runKey);
+	if (!isOutro) {
+		if (image) drawImageStatus(ctx, quiz, s, w, h);
+		else drawCountdown(ctx, s, w, h, l);
+		drawCelebration(ctx, s, w, h, runKey);
+	}
 	ctx.restore();
 }
 var NARRATION_REACTIONS = [
@@ -5302,7 +5462,7 @@ function buildTimeline(quiz, seed = Date.now(), isFirstQuestion = true, isLastQu
 	});
 	if (isLastQuestion && quiz.outro === "good-job-clap") push({
 		kind: "outro",
-		dur: 3.2,
+		dur: 8,
 		say: "Good job!",
 		scene: 12,
 		label: "Good job outro",

@@ -102,7 +102,7 @@ export function drawOutroTitle(
   const letters = [...TEXT].map((ch, i) => {
     const x = cursor + widths[i]! / 2;
     cursor += widths[i]!;
-    const p = clamp01((local - i * 0.07) / 0.55);
+    const p = clamp01((local - i * 0.22) / 0.55);
     const wave = local > 1 ? Math.sin((local - 1) * 5 - i * 0.6) * size * 0.035 : 0;
     const arch = Math.pow(x / (total / 2), 2) * size * 0.16;
     const colorIndex = ch === " " ? -1 : letterColorIndex++;

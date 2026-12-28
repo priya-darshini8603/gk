@@ -23,17 +23,17 @@ var public_assets_data_default = {
 		"size": 20373,
 		"path": "../public/favicon.ico"
 	},
-	"/assets/index-CgQXGSkO.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"557c6-6Q/PpgwJ2ZP9s/79JjeEVuAQMEM\"",
-		"mtime": "2026-12-28T12:56:23.033Z",
-		"size": 350150,
-		"path": "../public/assets/index-CgQXGSkO.js"
+	"/robots.txt": {
+		"type": "text/plain; charset=utf-8",
+		"etag": "\"a0-CKGXSIe7TSsqDTmGm/nY1t/o5d0\"",
+		"mtime": "2026-08-20T10:47:14.832Z",
+		"size": 160,
+		"path": "../public/robots.txt"
 	},
 	"/assets/styles-DysWYG8r.css": {
 		"type": "text/css; charset=utf-8",
 		"etag": "\"13c13-1aO9wTqxGZ1rvIMlZX0aBOfL7MM\"",
-		"mtime": "2026-12-28T12:56:23.041Z",
+		"mtime": "2026-12-28T14:05:07.955Z",
 		"size": 80915,
 		"path": "../public/assets/styles-DysWYG8r.css"
 	},
@@ -44,19 +44,19 @@ var public_assets_data_default = {
 		"size": 114969,
 		"path": "../public/mespeak/voices/en-us.json"
 	},
-	"/robots.txt": {
-		"type": "text/plain; charset=utf-8",
-		"etag": "\"a0-CKGXSIe7TSsqDTmGm/nY1t/o5d0\"",
-		"mtime": "2026-08-20T10:47:14.832Z",
-		"size": 160,
-		"path": "../public/robots.txt"
-	},
-	"/assets/routes-DArYCDAz.js": {
+	"/assets/index-8W6dI3jf.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"84a14-YgZyZLR9bj92Q6X9eBy84aNWQyU\"",
-		"mtime": "2026-12-28T12:56:23.039Z",
-		"size": 543252,
-		"path": "../public/assets/routes-DArYCDAz.js"
+		"etag": "\"557c6-MfvqFOpHEIuXKMOyvv9oDSqdOQA\"",
+		"mtime": "2026-12-28T14:05:07.952Z",
+		"size": 350150,
+		"path": "../public/assets/index-8W6dI3jf.js"
+	},
+	"/assets/routes-C-RDNSjE.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"853dd-55G9Hau4T0LGOrfyuvKnK5OocIU\"",
+		"mtime": "2026-12-28T14:05:07.953Z",
+		"size": 545757,
+		"path": "../public/assets/routes-C-RDNSjE.js"
 	},
 	"/mespeak/mespeak_config.json": {
 		"type": "application/json",

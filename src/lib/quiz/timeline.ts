@@ -275,7 +275,7 @@ export function buildTimeline(
   if (isLastQuestion && quiz.outro === "good-job-clap") {
     push({
       kind: "outro",
-      dur: 3.2,
+      dur: 8,
       say: "Good job!",
       scene: 12,
       label: "Good job outro",
