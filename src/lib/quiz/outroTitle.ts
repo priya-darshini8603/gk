@@ -1,10 +1,32 @@
-/* Premium "GOOD JOB!" outro title.
+/* Premium "GOOD JOB! Brilliant Kids" outro title.
  * Everything is derived from `local` (seconds since the outro began),
  * so the live preview and the video export render identical frames. */
 
 const TAU = Math.PI * 2;
-const TEXT = "GOOD JOB!";
+const TEXT = "GOOD JOB! BRILLIANT KIDS";
 const FONT = "'Baloo 2', 'Nunito', system-ui, sans-serif";
+const LETTER_COLORS = [
+  "#ff3b30",
+  "#ff9500",
+  "#ffcc00",
+  "#34c759",
+  "#00c7be",
+  "#007aff",
+  "#5856d6",
+  "#af52de",
+  "#ff2d55",
+  "#64d2ff",
+  "#30d158",
+  "#bf5af2",
+  "#ffd60a",
+  "#ff453a",
+  "#32ade6",
+  "#0a84ff",
+  "#ac8e68",
+  "#ff6482",
+  "#63e6be",
+  "#da77f2",
+];
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const easeOut = (v: number) => 1 - Math.pow(1 - clamp01(v), 3);
@@ -76,13 +98,17 @@ export function drawOutroTitle(
   const sweep = -total * 0.75 + (((local - 0.9) % 1.6) / 0.7) * total * 1.5;
 
   let cursor = -total / 2;
+  let letterColorIndex = 0;
   const letters = [...TEXT].map((ch, i) => {
     const x = cursor + widths[i]! / 2;
     cursor += widths[i]!;
     const p = clamp01((local - i * 0.07) / 0.55);
     const wave = local > 1 ? Math.sin((local - 1) * 5 - i * 0.6) * size * 0.035 : 0;
     const arch = Math.pow(x / (total / 2), 2) * size * 0.16;
+    const colorIndex = ch === " " ? -1 : letterColorIndex++;
     return {
+      i,
+      colorIndex,
       ch,
       x,
       p,
@@ -124,19 +150,13 @@ export function drawOutroTitle(
     ctx.strokeText(ch, 0, 0);
   });
 
-  // Pass 3: bronze edge, gold face, gloss and moving shine.
-  each(({ ch, x }) => {
+  // Pass 3: bronze edge, individual letter colors, gloss and moving shine.
+  each(({ ch, x, colorIndex }) => {
     ctx.strokeStyle = "#b85c00";
     ctx.lineWidth = size * 0.055;
     ctx.strokeText(ch, 0, 0);
 
-    const gold = ctx.createLinearGradient(0, -size * 0.45, 0, size * 0.45);
-    gold.addColorStop(0, "#fffbe0");
-    gold.addColorStop(0.42, "#ffd83d");
-    gold.addColorStop(0.52, "#ffb000");
-    gold.addColorStop(0.82, "#ff8a00");
-    gold.addColorStop(1, "#ffc94a");
-    ctx.fillStyle = gold;
+    ctx.fillStyle = LETTER_COLORS[colorIndex]!;
     ctx.fillText(ch, 0, 0);
 
     if (local > 0.9) {
