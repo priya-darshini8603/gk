@@ -16,13 +16,6 @@ globalThis.__nitro_vite_envs__ = services;
 //#endregion
 //#region #nitro/virtual/public-assets-data
 var public_assets_data_default = {
-	"/favicon.ico": {
-		"type": "image/vnd.microsoft.icon",
-		"etag": "\"4f95-3RXc3p2mhEAs1WBwaIvE0Y0uu0Y\"",
-		"mtime": "2026-08-20T10:47:11.203Z",
-		"size": 20373,
-		"path": "../public/favicon.ico"
-	},
 	"/robots.txt": {
 		"type": "text/plain; charset=utf-8",
 		"etag": "\"a0-CKGXSIe7TSsqDTmGm/nY1t/o5d0\"",
@@ -30,10 +23,17 @@ var public_assets_data_default = {
 		"size": 160,
 		"path": "../public/robots.txt"
 	},
+	"/favicon.ico": {
+		"type": "image/vnd.microsoft.icon",
+		"etag": "\"4f95-3RXc3p2mhEAs1WBwaIvE0Y0uu0Y\"",
+		"mtime": "2026-08-20T10:47:11.203Z",
+		"size": 20373,
+		"path": "../public/favicon.ico"
+	},
 	"/assets/styles-DysWYG8r.css": {
 		"type": "text/css; charset=utf-8",
 		"etag": "\"13c13-1aO9wTqxGZ1rvIMlZX0aBOfL7MM\"",
-		"mtime": "2026-12-28T14:05:07.955Z",
+		"mtime": "2026-12-28T14:09:36.255Z",
 		"size": 80915,
 		"path": "../public/assets/styles-DysWYG8r.css"
 	},
@@ -44,19 +44,19 @@ var public_assets_data_default = {
 		"size": 114969,
 		"path": "../public/mespeak/voices/en-us.json"
 	},
-	"/assets/index-8W6dI3jf.js": {
+	"/assets/index-rbH9juRl.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"557c6-MfvqFOpHEIuXKMOyvv9oDSqdOQA\"",
-		"mtime": "2026-12-28T14:05:07.952Z",
+		"etag": "\"557c6-aBnXlDKg8e0600iQ/v9ePsE/e3g\"",
+		"mtime": "2026-12-28T14:09:36.253Z",
 		"size": 350150,
-		"path": "../public/assets/index-8W6dI3jf.js"
+		"path": "../public/assets/index-rbH9juRl.js"
 	},
-	"/assets/routes-C-RDNSjE.js": {
+	"/assets/routes-DhOVmRG8.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"853dd-55G9Hau4T0LGOrfyuvKnK5OocIU\"",
-		"mtime": "2026-12-28T14:05:07.953Z",
-		"size": 545757,
-		"path": "../public/assets/routes-C-RDNSjE.js"
+		"etag": "\"853cd-aSXKfXdrk3MYu9b14ReAFYGvPwU\"",
+		"mtime": "2026-12-28T14:09:36.255Z",
+		"size": 545741,
+		"path": "../public/assets/routes-DhOVmRG8.js"
 	},
 	"/mespeak/mespeak_config.json": {
 		"type": "application/json",

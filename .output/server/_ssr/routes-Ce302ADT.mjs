@@ -12,7 +12,7 @@ import { n as Root, t as Indicator } from "../_libs/radix-ui__react-progress.mjs
 import { t as Root$1 } from "../_libs/radix-ui__react-label.mjs";
 import { n as SwitchThumb, t as Switch$1 } from "../_libs/radix-ui__react-switch.mjs";
 import { a as MediaStreamAudioTrackSource, c as getFirstEncodableVideoCodec, i as CanvasSource, n as Mp4OutputFormat, o as BufferTarget, r as WebMOutputFormat, s as getFirstEncodableAudioCodec, t as Output } from "../_libs/mediabunny.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-k5WULh7O.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-Ce302ADT.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function cn(...inputs) {
@@ -5463,7 +5463,6 @@ function buildTimeline(quiz, seed = Date.now(), isFirstQuestion = true, isLastQu
 	if (isLastQuestion && quiz.outro === "good-job-clap") push({
 		kind: "outro",
 		dur: 8,
-		say: "Good job!",
 		scene: 12,
 		label: "Good job outro",
 		reaction: "excited"

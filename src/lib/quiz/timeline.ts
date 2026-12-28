@@ -276,7 +276,6 @@ export function buildTimeline(
     push({
       kind: "outro",
       dur: 8,
-      say: "Good job!",
       scene: 12,
       label: "Good job outro",
       reaction: "excited",
