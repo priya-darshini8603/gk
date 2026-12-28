@@ -4,7 +4,7 @@ import { fitTextCached, roundRect } from "./canvasText";
 import { drawImageScene, drawImageStatus, getImageLayout } from "./imageMode";
 import { OPTION_KEYS, QUIZ_TYPES, type Quiz } from "./types";
 import type { RenderState } from "./timeline";
-
+import { drawOutroTitle } from "./outroTitle";
 const TAU = Math.PI * 2;
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
@@ -444,6 +444,7 @@ export function drawFrame(
 ) {
   const t = s.t;
   const l = computeLayout(w, h);
+  const isOutro = s.beat?.kind === "outro";
   // Image Mode has its own layout so the host never covers an answer photo.
   const image = quiz.answerMode === "image" ? getImageLayout(w, h) : null;
   const host = image ? image.character : l.owl;
@@ -456,15 +457,18 @@ export function drawFrame(
   }
   const scene = getScene(quiz.background);
   scene.draw(ctx, w, h, t);
-  if (image) {
+  if (!isOutro && image) {
     drawImageScene(ctx, quiz, s, w, h);
-  } else {
+  } else if (!isOutro) {
     drawBoard(ctx, quiz, s, l, t, scene.dark);
   }
 
   // In Image Mode the host only travels far while walking in.
   const sway = image && s.beat?.kind !== "enter" ? w * (l.portrait ? 0.08 : 0.03) : w * (l.portrait ? 0.22 : 0.12);
-  const charX = host.x + s.owlX * sway;
+  const charX = isOutro ? w * 0.5 : host.x + s.owlX * sway;
+    if (isOutro) {
+    drawOutroTitle(ctx, t - (s.beat?.start ?? 0), w, h);
+  }
   ctx.save();
   ctx.globalAlpha = clamp01(s.owlEnter * 1.4);
   const rim = ctx.createRadialGradient(
@@ -502,8 +506,10 @@ export function drawFrame(
     drawThoughtBubble(ctx, charX - host.size * 0.42, host.y - host.size * 1.05, host.size * 0.11, t);
   }
 
-  if (image) drawImageStatus(ctx, quiz, s, w, h);
-  else drawCountdown(ctx, s, w, h, l);
-  drawCelebration(ctx, s, w, h, runKey);
+  if (!isOutro) {
+    if (image) drawImageStatus(ctx, quiz, s, w, h);
+    else drawCountdown(ctx, s, w, h, l);
+    drawCelebration(ctx, s, w, h, runKey);
+  }
   ctx.restore();
 }

@@ -235,6 +235,7 @@ export function CsvBatchPanel({
                 new Uint32Array(1),
               )[0],
               isFirstQuestion,
+              video.number === videos.length,
             ),
 
           ...getVideoDimensions(videoQuality, orientation),

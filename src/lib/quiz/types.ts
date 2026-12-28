@@ -137,6 +137,17 @@ export const VOICE_TUNING: Record<VoiceStyle, { pitch: number; rate: number }> =
 
 export type Orientation = "landscape" | "portrait";
 
+export type OutroId = "none" | "good-job-clap";
+
+export const OUTROS: { id: OutroId; name: string; description: string }[] = [
+  { id: "none", name: "No outro", description: "End after the quiz" },
+  {
+    id: "good-job-clap",
+    name: "Good job clap",
+    description: "Character claps in the center with “Good job!”",
+  },
+];
+
 export interface Quiz {
   question: string;
   options: Record<OptionKey, string>;
@@ -153,6 +164,7 @@ export interface Quiz {
   explanation: string;
   showBoard: boolean;
   background: BackgroundId;
+  outro: OutroId;
 }
 
 export interface AudioSettings {
@@ -185,6 +197,7 @@ export const DEFAULT_QUIZ: Quiz = {
   explanation: "Mars looks red because its soil is full of rusty iron dust!",
   showBoard: true,
   background: DEFAULT_BACKGROUND,
+  outro: "none",
 };
 
 export interface Preset {

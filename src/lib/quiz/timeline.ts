@@ -56,7 +56,8 @@ export type BeatKind =
   | "countdown"
   | "reveal"
   | "celebrate"
-  | "explanation";
+  | "explanation"
+  | "outro";
 
 export interface Beat {
   kind: BeatKind;
@@ -109,6 +110,7 @@ export function buildTimeline(
   quiz: Quiz,
   seed = Date.now(),
   isFirstQuestion = true,
+  isLastQuestion = true,
 ): Timeline {
   const rnd = mulberry(seed);
 
@@ -267,6 +269,17 @@ export function buildTimeline(
       say: quiz.explanation,
       scene: isFirstQuestion ? 11 : 9,
       label: "Explanation",
+    });
+  }
+
+  if (isLastQuestion && quiz.outro === "good-job-clap") {
+    push({
+      kind: "outro",
+      dur: 3.2,
+      say: "Good job!",
+      scene: 12,
+      label: "Good job outro",
+      reaction: "excited",
     });
   }
 
@@ -567,6 +580,12 @@ export function getState(
 
       state.lookAt = quiz.correct;
 
+      break;
+
+    case "outro":
+      state.pose = "clap";
+      state.speaking = 1;
+      state.lookAt = "viewer";
       break;
   }
 

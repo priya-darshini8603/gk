@@ -12,7 +12,7 @@ import { n as Root, t as Indicator } from "../_libs/radix-ui__react-progress.mjs
 import { t as Root$1 } from "../_libs/radix-ui__react-label.mjs";
 import { n as SwitchThumb, t as Switch$1 } from "../_libs/radix-ui__react-switch.mjs";
 import { a as MediaStreamAudioTrackSource, c as getFirstEncodableVideoCodec, i as CanvasSource, n as Mp4OutputFormat, o as BufferTarget, r as WebMOutputFormat, s as getFirstEncodableAudioCodec, t as Output } from "../_libs/mediabunny.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-CtaLoMFv.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-RLBzOPmK.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function cn(...inputs) {
@@ -1671,6 +1671,15 @@ var VOICE_TUNING = {
 		rate: .88
 	}
 };
+var OUTROS = [{
+	id: "none",
+	name: "No outro",
+	description: "End after the quiz"
+}, {
+	id: "good-job-clap",
+	name: "Good job clap",
+	description: "Character claps in the center with “Good job!”"
+}];
 var DEFAULT_QUIZ = {
 	question: "Which planet is known as the Red Planet?",
 	options: {
@@ -1720,7 +1729,8 @@ var DEFAULT_QUIZ = {
 	showExplanation: true,
 	explanation: "Mars looks red because its soil is full of rusty iron dust!",
 	showBoard: true,
-	background: DEFAULT_BACKGROUND
+	background: DEFAULT_BACKGROUND,
+	outro: "none"
 };
 var base = (q) => ({
 	...DEFAULT_QUIZ,
@@ -2670,6 +2680,27 @@ function QuizEditor({ quiz, onChange, audio, onAudioChange, issues, orientation 
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CharacterSelector, {
 				value: quiz.character,
 				onChange: (id) => set("character", id)
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "space-y-3 rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+					className: "font-display text-lg font-extrabold",
+					children: "Outro"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid gap-2",
+					children: OUTROS.map((outro) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => set("outro", outro.id),
+						className: `rounded-2xl border px-4 py-3 text-left transition ${quiz.outro === outro.id ? "border-primary bg-primary/10 ring-2 ring-primary/20" : "border-border bg-background hover:bg-muted"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "block font-bold",
+							children: outro.name
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-xs text-muted-foreground",
+							children: outro.description
+						})]
+					}, outro.id))
+				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuizTypeSelector, {
 				value: quiz.quizType,
@@ -5098,6 +5129,7 @@ function drawCharacterLit(ctx, characterId, x, y, size, look, tint, tintAlpha, w
 function drawFrame(ctx, quiz, s, w, h, runKey = 0) {
 	const t = s.t;
 	const l = computeLayout(w, h);
+	const isOutro = s.beat?.kind === "outro";
 	const image = quiz.answerMode === "image" ? getImageLayout(w, h) : null;
 	const host = image ? image.character : l.owl;
 	ctx.save();
@@ -5109,10 +5141,27 @@ function drawFrame(ctx, quiz, s, w, h, runKey = 0) {
 	}
 	const scene = getScene(quiz.background);
 	scene.draw(ctx, w, h, t);
-	if (image) drawImageScene(ctx, quiz, s, w, h);
-	else drawBoard(ctx, quiz, s, l, t, scene.dark);
+	if (!isOutro && image) drawImageScene(ctx, quiz, s, w, h);
+	else if (!isOutro) drawBoard(ctx, quiz, s, l, t, scene.dark);
 	const sway = image && s.beat?.kind !== "enter" ? w * (l.portrait ? .08 : .03) : w * (l.portrait ? .22 : .12);
-	const charX = host.x + s.owlX * sway;
+	const charX = isOutro ? w * .5 : host.x + s.owlX * sway;
+	if (isOutro) {
+		const outroProgress = clamp01$1((t - (s.beat?.start ?? 0)) / (s.beat?.dur ?? 1));
+		const pop = 1 - Math.pow(1 - outroProgress, 3);
+		ctx.save();
+		ctx.translate(w * .5, h * (l.portrait ? .18 : .16));
+		ctx.scale(pop, pop);
+		ctx.textAlign = "center";
+		ctx.textBaseline = "middle";
+		ctx.font = `900 ${Math.round(w * (l.portrait ? .09 : .075))}px Nunito, Arial`;
+		ctx.lineJoin = "round";
+		ctx.lineWidth = Math.max(8, w * .012);
+		ctx.strokeStyle = "rgba(47,35,86,.28)";
+		ctx.strokeText("GOOD JOB!", 0, 0);
+		ctx.fillStyle = "#fff";
+		ctx.fillText("GOOD JOB!", 0, 0);
+		ctx.restore();
+	}
 	ctx.save();
 	ctx.globalAlpha = clamp01$1(s.owlEnter * 1.4);
 	const rim = ctx.createRadialGradient(charX, host.y - host.size * .45, host.size * .1, charX, host.y - host.size * .45, host.size * .85);
@@ -5164,7 +5213,7 @@ var speakTime = (text) => Math.max(1.4, Math.min(7, text.split(/\s+/).length * .
 * Question 1 gets the full introduction.
 * Question 2+ starts directly with the question.
 */
-function buildTimeline(quiz, seed = Date.now(), isFirstQuestion = true) {
+function buildTimeline(quiz, seed = Date.now(), isFirstQuestion = true, isLastQuestion = true) {
 	const rnd = mulberry(seed);
 	const pick = (arr) => arr[Math.floor(rnd() * arr.length)];
 	const beats = [];
@@ -5250,6 +5299,14 @@ function buildTimeline(quiz, seed = Date.now(), isFirstQuestion = true) {
 		say: quiz.explanation,
 		scene: isFirstQuestion ? 11 : 9,
 		label: "Explanation"
+	});
+	if (isLastQuestion && quiz.outro === "good-job-clap") push({
+		kind: "outro",
+		dur: 3.2,
+		say: "Good job!",
+		scene: 12,
+		label: "Good job outro",
+		reaction: "excited"
 	});
 	return {
 		beats,
@@ -5374,6 +5431,11 @@ function getState(tl, quiz, t) {
 			state.speaking = 1;
 			state.highlight = quiz.correct;
 			state.lookAt = quiz.correct;
+			break;
+		case "outro":
+			state.pose = "clap";
+			state.speaking = 1;
+			state.lookAt = "viewer";
 	}
 	if (beat && beat.kind !== "enter") state.owlEnter = 1;
 	return state;
@@ -5941,7 +6003,7 @@ function CsvBatchPanel({ baseQuiz, orientation, videoQuality, audio, audioSettin
 			const isFirstQuestion = video.number === 1;
 			const result = await renderVideo({
 				quiz,
-				timeline: buildTimeline(quiz, crypto.getRandomValues(/* @__PURE__ */ new Uint32Array(1))[0], isFirstQuestion),
+				timeline: buildTimeline(quiz, crypto.getRandomValues(/* @__PURE__ */ new Uint32Array(1))[0], isFirstQuestion, video.number === videos.length),
 				...getVideoDimensions(videoQuality, orientation),
 				videoBitrate: getVideoBitrate(videoQuality),
 				audio,

@@ -26,9 +26,11 @@ import {
   type OptionKey,
   type ImageOption,
   type Orientation,
+  type OutroId,
   type Quiz,
   type QuizTypeId,
   type VoiceStyle,
+  OUTROS,
 } from "@/lib/quiz/types";
 import type { Issue } from "@/lib/quiz/validation";
 import type { BackgroundId } from "@/lib/quiz/backgrounds";
@@ -124,6 +126,27 @@ export function QuizEditor({ quiz, onChange, audio, onAudioChange, issues, orien
         value={quiz.character}
         onChange={(id: CharacterId) => set("character", id)}
       />
+
+      <section className="space-y-3 rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]">
+        <h2 className="font-display text-lg font-extrabold">Outro</h2>
+        <div className="grid gap-2">
+          {OUTROS.map((outro) => (
+            <button
+              key={outro.id}
+              type="button"
+              onClick={() => set("outro", outro.id as OutroId)}
+              className={`rounded-2xl border px-4 py-3 text-left transition ${
+                quiz.outro === outro.id
+                  ? "border-primary bg-primary/10 ring-2 ring-primary/20"
+                  : "border-border bg-background hover:bg-muted"
+              }`}
+            >
+              <span className="block font-bold">{outro.name}</span>
+              <span className="text-xs text-muted-foreground">{outro.description}</span>
+            </button>
+          ))}
+        </div>
+      </section>
 
       <QuizTypeSelector
         value={quiz.quizType}
@@ -237,7 +260,7 @@ export function QuizEditor({ quiz, onChange, audio, onAudioChange, issues, orien
                           alt={option.label || `Option ${key}`}
                           className="absolute inset-0 h-full w-full"
                           style={{
-                            objectFit: "contain",
+                           objectFit: "contain",
                             objectPosition: position,
                             transformOrigin: position,
                             transform: `scale(${option.scale})`,
