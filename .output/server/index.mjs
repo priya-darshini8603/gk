@@ -16,12 +16,12 @@ globalThis.__nitro_vite_envs__ = services;
 //#endregion
 //#region #nitro/virtual/public-assets-data
 var public_assets_data_default = {
-	"/robots.txt": {
-		"type": "text/plain; charset=utf-8",
-		"etag": "\"a0-CKGXSIe7TSsqDTmGm/nY1t/o5d0\"",
-		"mtime": "2026-08-20T10:47:14.832Z",
-		"size": 160,
-		"path": "../public/robots.txt"
+	"/assets/index-DKcIaJ-q.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"557c6-JkD2djWIT6jD3+9oh1hTOwD0eUc\"",
+		"mtime": "2026-12-31T13:44:52.275Z",
+		"size": 350150,
+		"path": "../public/assets/index-DKcIaJ-q.js"
 	},
 	"/favicon.ico": {
 		"type": "image/vnd.microsoft.icon",
@@ -30,12 +30,26 @@ var public_assets_data_default = {
 		"size": 20373,
 		"path": "../public/favicon.ico"
 	},
-	"/assets/styles-DysWYG8r.css": {
+	"/robots.txt": {
+		"type": "text/plain; charset=utf-8",
+		"etag": "\"a0-CKGXSIe7TSsqDTmGm/nY1t/o5d0\"",
+		"mtime": "2026-08-20T10:47:14.832Z",
+		"size": 160,
+		"path": "../public/robots.txt"
+	},
+	"/assets/styles-BakS7Pj8.css": {
 		"type": "text/css; charset=utf-8",
-		"etag": "\"13c13-1aO9wTqxGZ1rvIMlZX0aBOfL7MM\"",
-		"mtime": "2026-12-28T14:09:36.255Z",
-		"size": 80915,
-		"path": "../public/assets/styles-DysWYG8r.css"
+		"etag": "\"13c32-+JeGn2jPx8eoWqFZlK7YPozaGgc\"",
+		"mtime": "2026-12-31T13:44:52.276Z",
+		"size": 80946,
+		"path": "../public/assets/styles-BakS7Pj8.css"
+	},
+	"/assets/routes-C11jtYLq.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"85a37-t4kTT122aSjwst98yg7JiF0xarA\"",
+		"mtime": "2026-12-31T13:44:52.275Z",
+		"size": 547383,
+		"path": "../public/assets/routes-C11jtYLq.js"
 	},
 	"/mespeak/voices/en-us.json": {
 		"type": "application/json",
@@ -43,20 +57,6 @@ var public_assets_data_default = {
 		"mtime": "2026-08-23T18:16:36.302Z",
 		"size": 114969,
 		"path": "../public/mespeak/voices/en-us.json"
-	},
-	"/assets/index-rbH9juRl.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"557c6-aBnXlDKg8e0600iQ/v9ePsE/e3g\"",
-		"mtime": "2026-12-28T14:09:36.253Z",
-		"size": 350150,
-		"path": "../public/assets/index-rbH9juRl.js"
-	},
-	"/assets/routes-DhOVmRG8.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"853cd-aSXKfXdrk3MYu9b14ReAFYGvPwU\"",
-		"mtime": "2026-12-28T14:09:36.255Z",
-		"size": 545741,
-		"path": "../public/assets/routes-DhOVmRG8.js"
 	},
 	"/mespeak/mespeak_config.json": {
 		"type": "application/json",

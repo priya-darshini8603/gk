@@ -35,6 +35,7 @@ import {
 import type { Issue } from "@/lib/quiz/validation";
 import type { BackgroundId } from "@/lib/quiz/backgrounds";
 import { getImagePhotoAspect } from "@/lib/quiz/imageMode";
+import { readImageFile } from "@/lib/quiz/imageUpload";
 import { BackgroundPicker } from "./BackgroundPicker";
 import { CharacterSelector } from "./CharacterSelector";
 import { QuizTypeSelector } from "./QuizTypeSelector";
@@ -58,32 +59,6 @@ const IMAGE_BADGE: Record<OptionKey, string> = {
   C: "bg-[#f59e0b]",
   D: "bg-[#4f7cf7]",
 };
-
-const MAX_IMAGE_SIDE = 2048;
-
-/** Read an upload and shrink very large photos: still sharp at 4K, much lighter to animate. */
-async function readImage(file: File): Promise<string> {
-  const dataUrl = await new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result ?? ""));
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(file);
-  });
-  const image = new Image();
-  image.src = dataUrl;
-  await image.decode();
-  const ratio = MAX_IMAGE_SIDE / Math.max(image.naturalWidth, image.naturalHeight);
-  if (!(ratio < 1)) return dataUrl;
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(image.naturalWidth * ratio);
-  canvas.height = Math.round(image.naturalHeight * ratio);
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return dataUrl;
-  ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-  // PNG keeps transparency; JPEG keeps photos small.
-  return canvas.toDataURL(file.type === "image/jpeg" ? "image/jpeg" : "image/png", 0.92);
-}
 
 const OPTION_TINT: Record<OptionKey, string> = {
   A: "bg-[#ff8fab]",
@@ -113,7 +88,7 @@ export function QuizEditor({ quiz, onChange, audio, onAudioChange, issues, orien
   const uploadImage = async (key: OptionKey, file?: File) => {
     if (!file) return;
     try {
-      const src = await readImage(file);
+      const src = await readImageFile(file);
       setImageOption(key, { src, scale: 1, x: 0, y: 0 });
     } catch {
       toast.error("That image couldn't be opened. Try a JPG, PNG or WebP file.");

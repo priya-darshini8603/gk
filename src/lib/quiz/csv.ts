@@ -96,13 +96,19 @@ export function parseQuizCsv(text: string): CsvParseResult {
   return { rows, errors };
 }
 
-export function csvRowToQuiz(row: CsvQuizRow, base: Quiz, character: CharacterId = base.character): Quiz {
+export function csvRowToQuiz(
+  row: CsvQuizRow,
+  base: Quiz,
+  character: CharacterId = base.character,
+  imageOptions?: Quiz["imageOptions"],
+): Quiz {
   return {
     ...DEFAULT_QUIZ,
     ...base,
     character,
     question: row.question,
     options: row.options,
+    imageOptions: imageOptions ?? base.imageOptions,
     correct: row.correct,
     explanation: row.explanation,
     showExplanation: true,

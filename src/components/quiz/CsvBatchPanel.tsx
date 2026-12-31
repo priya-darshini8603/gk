@@ -29,15 +29,18 @@ import {
 } from "@/lib/quiz/export";
 
 import { buildTimeline } from "@/lib/quiz/timeline";
+import { readImageFile } from "@/lib/quiz/imageUpload";
+import { hasErrors, validateQuiz } from "@/lib/quiz/validation";
 
 import type { AudioEngine } from "@/lib/quiz/audio";
 
 import type {
   AudioSettings,
   Orientation,
+  OptionKey,
   Quiz,
 } from "@/lib/quiz/types";
-import { CHARACTERS } from "@/lib/quiz/types";
+import { CHARACTERS, OPTION_KEYS } from "@/lib/quiz/types";
 
 type VideoStatus =
   | "ready"
@@ -49,6 +52,7 @@ interface BatchVideo {
   id: string;
   number: number;
   row: CsvQuizRow;
+  imageOptions: Quiz["imageOptions"];
   status: VideoStatus;
   percent: number;
   stage?: RenderStage;
@@ -156,6 +160,14 @@ export function CsvBatchPanel({
                 id: `${Date.now()}-${index}`,
                 number: index + 1,
                 row,
+                imageOptions: baseQuiz.answerMode === "image"
+                  ? {
+                      A: { src: "", label: row.options.A, scale: 1, x: 0, y: 0 },
+                      B: { src: "", label: row.options.B, scale: 1, x: 0, y: 0 },
+                      C: { src: "", label: row.options.C, scale: 1, x: 0, y: 0 },
+                      D: { src: "", label: row.options.D, scale: 1, x: 0, y: 0 },
+                    }
+                  : baseQuiz.imageOptions,
                 status: "ready",
                 percent: 0,
               }),
@@ -167,6 +179,38 @@ export function CsvBatchPanel({
       setErrors([
         "Unable to read this file as CSV.",
       ]);
+    }
+  };
+
+  const uploadQuestionImage = async (
+    videoId: string,
+    key: OptionKey,
+    file?: File,
+  ) => {
+    if (!file) return;
+    try {
+      const src = await readImageFile(file);
+      setVideos((current) =>
+        current.map((video) =>
+          video.id === videoId
+            ? {
+                ...video,
+                imageOptions: {
+                  ...video.imageOptions,
+                  [key]: {
+                    ...video.imageOptions[key],
+                    src,
+                    scale: 1,
+                    x: 0,
+                    y: 0,
+                  },
+                },
+              }
+            : video,
+        ),
+      );
+    } catch {
+      toast.error("That image couldn't be opened. Try a JPG, PNG or WebP file.");
     }
   };
 
@@ -206,7 +250,13 @@ export function CsvBatchPanel({
           video.row,
           baseQuiz,
           baseQuiz.character,
+          video.imageOptions,
         );
+
+      const issues = validateQuiz(quiz);
+      if (hasErrors(issues)) {
+        throw new Error(issues.filter((issue) => issue.level === "error").map((issue) => issue.message).join(" "));
+      }
 
       /*
        * IMPORTANT:
@@ -424,6 +474,11 @@ export function CsvBatchPanel({
           <p className="mt-1 text-sm text-muted-foreground">
             One CSV row becomes one independently downloadable quiz video, with narration baked into the MP4.
           </p>
+          {baseQuiz.answerMode === "image" && (
+            <p className="mt-1 text-sm font-semibold text-primary">
+              Image mode: option_a..option_d become image labels. Upload four images for each CSV question below.
+            </p>
+                  )}
           <p className="mt-1 text-sm font-semibold text-primary">
             Character: {CHARACTERS.find((character) => character.id === baseQuiz.character)?.name ?? baseQuiz.character}
           </p>
@@ -634,6 +689,44 @@ export function CsvBatchPanel({
                       </dd>
                     </div>
                   </dl>
+
+                  {baseQuiz.answerMode === "image" && (
+                    <div className="grid grid-cols-2 gap-2">
+                      {OPTION_KEYS.map((key) => (
+                        <label
+                          key={key}
+                          className="flex cursor-pointer items-center gap-2 rounded-xl border border-border p-2 text-xs font-bold hover:bg-muted"
+                        >
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            className="hidden"
+                            onChange={(event) => {
+                              uploadQuestionImage(video.id, key, event.target.files?.[0]);
+                              event.target.value = "";
+                            }}
+                          />
+                          {video.imageOptions[key].src ? (
+                            <img
+                              src={video.imageOptions[key].src}
+                              alt=""
+                              className="size-10 rounded-lg object-cover"
+                            />
+                          ) : (
+                            <span className="flex size-10 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                              {key}
+                            </span>
+                          )}
+                          <span>
+                            {video.imageOptions[key].src ? "Replace" : "Upload"} {key}
+                            <span className="block font-normal text-muted-foreground">
+                              {video.row.options[key]}
+                            </span>
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                  )}
 
                   {video.previewUrl && (
                     <video

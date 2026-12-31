@@ -12,7 +12,7 @@ import { n as Root, t as Indicator } from "../_libs/radix-ui__react-progress.mjs
 import { t as Root$1 } from "../_libs/radix-ui__react-label.mjs";
 import { n as SwitchThumb, t as Switch$1 } from "../_libs/radix-ui__react-switch.mjs";
 import { a as MediaStreamAudioTrackSource, c as getFirstEncodableVideoCodec, i as CanvasSource, n as Mp4OutputFormat, o as BufferTarget, r as WebMOutputFormat, s as getFirstEncodableAudioCodec, t as Output } from "../_libs/mediabunny.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-Ce302ADT.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-BoRHeU2c.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function cn(...inputs) {
@@ -2425,6 +2425,29 @@ function drawImageStatus(ctx, quiz, s, w, h) {
 	}
 	ctx.restore();
 }
+var MAX_IMAGE_SIDE = 2048;
+/** Read an upload and shrink very large photos while preserving a usable image. */
+async function readImageFile(file) {
+	const dataUrl = await new Promise((resolve, reject) => {
+		const reader = new FileReader();
+		reader.onload = () => resolve(String(reader.result ?? ""));
+		reader.onerror = () => reject(reader.error);
+		reader.readAsDataURL(file);
+	});
+	const image = new Image();
+	image.src = dataUrl;
+	await image.decode();
+	const ratio = MAX_IMAGE_SIDE / Math.max(image.naturalWidth, image.naturalHeight);
+	if (!(ratio < 1)) return dataUrl;
+	const canvas = document.createElement("canvas");
+	canvas.width = Math.round(image.naturalWidth * ratio);
+	canvas.height = Math.round(image.naturalHeight * ratio);
+	const ctx = canvas.getContext("2d");
+	if (!ctx) return dataUrl;
+	ctx.imageSmoothingQuality = "high";
+	ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+	return canvas.toDataURL(file.type === "image/jpeg" ? "image/jpeg" : "image/png", .92);
+}
 function Thumb({ scene, selected, onSelect }) {
 	const ref = (0, import_react.useRef)(null);
 	(0, import_react.useEffect)(() => {
@@ -2603,29 +2626,6 @@ var IMAGE_BADGE = {
 	C: "bg-[#f59e0b]",
 	D: "bg-[#4f7cf7]"
 };
-var MAX_IMAGE_SIDE = 2048;
-/** Read an upload and shrink very large photos: still sharp at 4K, much lighter to animate. */
-async function readImage(file) {
-	const dataUrl = await new Promise((resolve, reject) => {
-		const reader = new FileReader();
-		reader.onload = () => resolve(String(reader.result ?? ""));
-		reader.onerror = () => reject(reader.error);
-		reader.readAsDataURL(file);
-	});
-	const image = new Image();
-	image.src = dataUrl;
-	await image.decode();
-	const ratio = MAX_IMAGE_SIDE / Math.max(image.naturalWidth, image.naturalHeight);
-	if (!(ratio < 1)) return dataUrl;
-	const canvas = document.createElement("canvas");
-	canvas.width = Math.round(image.naturalWidth * ratio);
-	canvas.height = Math.round(image.naturalHeight * ratio);
-	const ctx = canvas.getContext("2d");
-	if (!ctx) return dataUrl;
-	ctx.imageSmoothingQuality = "high";
-	ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-	return canvas.toDataURL(file.type === "image/jpeg" ? "image/jpeg" : "image/png", .92);
-}
 var OPTION_TINT = {
 	A: "bg-[#ff8fab]",
 	B: "bg-[#4dd4ac]",
@@ -2663,7 +2663,7 @@ function QuizEditor({ quiz, onChange, audio, onAudioChange, issues, orientation 
 	const uploadImage = async (key, file) => {
 		if (!file) return;
 		try {
-			const src = await readImage(file);
+			const src = await readImageFile(file);
 			setImageOption(key, {
 				src,
 				scale: 1,
@@ -5851,13 +5851,14 @@ function parseQuizCsv(text) {
 		errors
 	};
 }
-function csvRowToQuiz(row, base, character = base.character) {
+function csvRowToQuiz(row, base, character = base.character, imageOptions) {
 	return {
 		...DEFAULT_QUIZ,
 		...base,
 		character,
 		question: row.question,
 		options: row.options,
+		imageOptions: imageOptions ?? base.imageOptions,
 		correct: row.correct,
 		explanation: row.explanation,
 		showExplanation: true
@@ -6108,6 +6109,46 @@ function downloadBlob(blob, filename) {
 		URL.revokeObjectURL(url);
 	}, 4e3);
 }
+function validateQuiz(quiz) {
+	const issues = [];
+	if (!quiz.question.trim()) issues.push({
+		level: "error",
+		message: "Question cannot be empty."
+	});
+	if (quiz.answerMode === "image") {
+		for (const key of OPTION_KEYS) if (!quiz.imageOptions[key]?.src) issues.push({
+			level: "error",
+			message: `Image option ${key} is required.`
+		});
+	} else for (const key of OPTION_KEYS) if (!quiz.options[key].trim()) issues.push({
+		level: "error",
+		message: `Option ${key} is required.`
+	});
+	if (!quiz.correct) issues.push({
+		level: "error",
+		message: "Select the correct answer."
+	});
+	else if (quiz.answerMode === "image" ? !quiz.imageOptions[quiz.correct]?.src : !quiz.options[quiz.correct]?.trim()) issues.push({
+		level: "error",
+		message: `Correct answer ${quiz.correct} is incomplete.`
+	});
+	if (quiz.question.length > 110) issues.push({
+		level: "warning",
+		message: "Question is quite long — it may be shown very small."
+	});
+	if (quiz.answerMode === "text") {
+		for (const key of OPTION_KEYS) if (quiz.options[key].length > 32) issues.push({
+			level: "warning",
+			message: `Option ${key} is long and will shrink to fit.`
+		});
+	}
+	if (quiz.showExplanation && !quiz.explanation.trim()) issues.push({
+		level: "warning",
+		message: "Explanation is ON but empty — it will be skipped."
+	});
+	return issues;
+}
+var hasErrors = (issues) => issues.some((i) => i.level === "error");
 var wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 function CsvBatchPanel({ baseQuiz, orientation, videoQuality, audio, audioSettings }) {
 	const inputRef = (0, import_react.useRef)(null);
@@ -6137,12 +6178,63 @@ function CsvBatchPanel({ baseQuiz, orientation, videoQuality, audio, audioSettin
 				id: `${Date.now()}-${index}`,
 				number: index + 1,
 				row,
+				imageOptions: baseQuiz.answerMode === "image" ? {
+					A: {
+						src: "",
+						label: row.options.A,
+						scale: 1,
+						x: 0,
+						y: 0
+					},
+					B: {
+						src: "",
+						label: row.options.B,
+						scale: 1,
+						x: 0,
+						y: 0
+					},
+					C: {
+						src: "",
+						label: row.options.C,
+						scale: 1,
+						x: 0,
+						y: 0
+					},
+					D: {
+						src: "",
+						label: row.options.D,
+						scale: 1,
+						x: 0,
+						y: 0
+					}
+				} : baseQuiz.imageOptions,
 				status: "ready",
 				percent: 0
 			})));
 		} catch {
 			setVideos([]);
 			setErrors(["Unable to read this file as CSV."]);
+		}
+	};
+	const uploadQuestionImage = async (videoId, key, file) => {
+		if (!file) return;
+		try {
+			const src = await readImageFile(file);
+			setVideos((current) => current.map((video) => video.id === videoId ? {
+				...video,
+				imageOptions: {
+					...video.imageOptions,
+					[key]: {
+						...video.imageOptions[key],
+						src,
+						scale: 1,
+						x: 0,
+						y: 0
+					}
+				}
+			} : video));
+		} catch {
+			toast.error("That image couldn't be opened. Try a JPG, PNG or WebP file.");
 		}
 	};
 	const generateOne = async (video) => {
@@ -6158,7 +6250,9 @@ function CsvBatchPanel({ baseQuiz, orientation, videoQuality, audio, audioSettin
 			};
 		}));
 		try {
-			const quiz = csvRowToQuiz(video.row, baseQuiz, baseQuiz.character);
+			const quiz = csvRowToQuiz(video.row, baseQuiz, baseQuiz.character, video.imageOptions);
+			const issues = validateQuiz(quiz);
+			if (hasErrors(issues)) throw new Error(issues.filter((issue) => issue.level === "error").map((issue) => issue.message).join(" "));
 			const isFirstQuestion = video.number === 1;
 			const result = await renderVideo({
 				quiz,
@@ -6241,6 +6335,10 @@ function CsvBatchPanel({ baseQuiz, orientation, videoQuality, audio, audioSettin
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "mt-1 text-sm text-muted-foreground",
 							children: "One CSV row becomes one independently downloadable quiz video, with narration baked into the MP4."
+						}),
+						baseQuiz.answerMode === "image" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-1 text-sm font-semibold text-primary",
+							children: "Image mode: option_a..option_d become image labels. Upload four images for each CSV question below."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 							className: "mt-1 text-sm font-semibold text-primary",
@@ -6357,6 +6455,40 @@ function CsvBatchPanel({ baseQuiz, orientation, videoQuality, audio, audioSettin
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", { children: video.row.explanation })]
 									})
 								]
+							}),
+							baseQuiz.answerMode === "image" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "grid grid-cols-2 gap-2",
+								children: OPTION_KEYS.map((key) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+									className: "flex cursor-pointer items-center gap-2 rounded-xl border border-border p-2 text-xs font-bold hover:bg-muted",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "file",
+											accept: "image/jpeg,image/png,image/webp",
+											className: "hidden",
+											onChange: (event) => {
+												uploadQuestionImage(video.id, key, event.target.files?.[0]);
+												event.target.value = "";
+											}
+										}),
+										video.imageOptions[key].src ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+											src: video.imageOptions[key].src,
+											alt: "",
+											className: "size-10 rounded-lg object-cover"
+										}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "flex size-10 items-center justify-center rounded-lg bg-muted text-muted-foreground",
+											children: key
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+											video.imageOptions[key].src ? "Replace" : "Upload",
+											" ",
+											key,
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "block font-normal text-muted-foreground",
+												children: video.row.options[key]
+											})
+										] })
+									]
+								}, key))
 							}),
 							video.previewUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("video", {
 								controls: true,
@@ -6816,46 +6948,6 @@ var AudioEngine = class AudioEngine {
 		this.ctx = null;
 	}
 };
-function validateQuiz(quiz) {
-	const issues = [];
-	if (!quiz.question.trim()) issues.push({
-		level: "error",
-		message: "Question cannot be empty."
-	});
-	if (quiz.answerMode === "image") {
-		for (const key of OPTION_KEYS) if (!quiz.imageOptions[key]?.src) issues.push({
-			level: "error",
-			message: `Image option ${key} is required.`
-		});
-	} else for (const key of OPTION_KEYS) if (!quiz.options[key].trim()) issues.push({
-		level: "error",
-		message: `Option ${key} is required.`
-	});
-	if (!quiz.correct) issues.push({
-		level: "error",
-		message: "Select the correct answer."
-	});
-	else if (quiz.answerMode === "image" ? !quiz.imageOptions[quiz.correct]?.src : !quiz.options[quiz.correct]?.trim()) issues.push({
-		level: "error",
-		message: `Correct answer ${quiz.correct} is incomplete.`
-	});
-	if (quiz.question.length > 110) issues.push({
-		level: "warning",
-		message: "Question is quite long — it may be shown very small."
-	});
-	if (quiz.answerMode === "text") {
-		for (const key of OPTION_KEYS) if (quiz.options[key].length > 32) issues.push({
-			level: "warning",
-			message: `Option ${key} is long and will shrink to fit.`
-		});
-	}
-	if (quiz.showExplanation && !quiz.explanation.trim()) issues.push({
-		level: "warning",
-		message: "Explanation is ON but empty — it will be skipped."
-	});
-	return issues;
-}
-var hasErrors = (issues) => issues.some((i) => i.level === "error");
 var DEFAULT_AUDIO = {
 	voice: "Cute Child",
 	voiceVolume: 1,
